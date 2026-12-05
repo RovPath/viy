@@ -47,6 +47,10 @@ svg.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;str
 .epi{max-width:560px;text-align:left}
 .epi p{font-family:var(--serif);font-style:italic;font-size:19px;line-height:1.6;color:#bcbcbc;margin-bottom:12px}
 .epi .by{font-family:var(--sans);font-style:normal;font-size:14px;color:#7d7d7d;margin-top:22px;text-align:right}
+.mode{position:absolute;left:34px;bottom:30px;display:flex;gap:16px;align-items:baseline;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#4e4e4e}
+.mode button{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#5e5e5e;padding:4px 0;border-bottom:1px solid transparent;transition:color .2s,border-color .2s}
+.mode button:hover,.mode button:focus-visible{color:#a8a8a8;outline:0}
+.mode button[aria-pressed=true]{color:#cfcfcf;border-color:#5a5a5a}
 .kicker{font-size:12px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:#8a8a8a}
 
 /* ============ stage: the nights crossfade, slow drift ============ */
@@ -59,6 +63,11 @@ svg.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;str
 #viyImg{position:absolute;width:310px;opacity:0;filter:grayscale(.45) brightness(.8) contrast(1.15);pointer-events:none;
   -webkit-mask-image:radial-gradient(ellipse 50% 55% at 50% 45%,#000 45%,transparent 80%);mask-image:radial-gradient(ellipse 50% 55% at 50% 45%,#000 45%,transparent 80%)}
 
+#vshadow{position:absolute;bottom:-10%;height:92vh;transform:translateX(-50%) skewX(-7deg);opacity:0;filter:blur(3px);pointer-events:none}
+#lurk{position:fixed;inset:0;z-index:11;pointer-events:none;overflow:hidden}
+#lurk img{position:absolute;mix-blend-mode:screen;opacity:0;transition:opacity .35s}
+#jump{position:fixed;left:50%;top:50%;width:70vmin;z-index:29;opacity:0;pointer-events:none;transform:translate(-50%,-50%);
+  -webkit-mask-image:radial-gradient(circle at 50% 50%,#000 45%,transparent 72%);mask-image:radial-gradient(circle at 50% 50%,#000 45%,transparent 72%)}
 #dark{position:fixed;inset:0;width:100%;height:100%;z-index:10;pointer-events:none}
 #flock{position:fixed;inset:0;z-index:9;pointer-events:none;overflow:hidden}
 #flock img{position:absolute;left:0;top:0;will-change:transform}
@@ -70,6 +79,10 @@ svg.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;str
 #sub span{display:inline-block;opacity:0;filter:blur(5px);transform:translateY(5px);transition:opacity .7s ease,filter .9s ease,transform .9s ease}
 #sub.in span{opacity:1;filter:blur(0);transform:none}
 #sub.out{opacity:0;transform:translate(-50%,-8px)}
+#cue{position:fixed;left:50%;bottom:3.4vh;z-index:20;width:16px;height:26px;margin-left:-8px;border:1px solid #5a5a5a;border-radius:9px;opacity:0;transition:opacity 1.2s ease;pointer-events:none}
+#cue::after{content:"";position:absolute;left:50%;top:5px;width:2px;height:5px;margin-left:-1px;border-radius:1px;background:#8a8a8a;animation:wheel 1.8s ease-in-out infinite}
+#cue.on{opacity:.65}
+@keyframes wheel{0%{transform:translateY(0);opacity:0}30%{opacity:1}100%{transform:translateY(8px);opacity:0}}
 #night{position:fixed;inset:0;z-index:20;display:grid;place-items:center;pointer-events:none;opacity:0;transition:opacity 1.6s ease}
 #night.on{opacity:1}
 #night p{font-family:var(--serif);font-size:17px;letter-spacing:.42em;text-transform:uppercase;color:#8d8a84;padding-left:.42em}
@@ -104,6 +117,7 @@ svg.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;str
   </section>
 
   <section class="scr" id="s-warn" aria-label="Предупреждение">
+    <div class="mode" role="group" aria-label="Сюжет"><span>Сюжет</span><button type="button" data-m="auto" aria-pressed="true">авто</button><button type="button" data-m="scroll" aria-pressed="false">прокрутка</button></div>
     <div class="box">
       <p class="h">Предупреждение</p>
       <p>Сайт содержит сцены, которые могут вас напугать: <b>внезапные звуки</b>, <b>резкие вспышки света</b> и <b>неожиданно появляющиеся изображения</b>.</p>
@@ -137,13 +151,17 @@ svg.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;str
   <div class="layer" id="L-n1" data-bg="i/n1.webp"><span class="paint" id="egg1" style="left:49%;top:64%;font-size:15px;display:none">не гляди</span></div>
   <div class="layer" id="L-n2" data-bg="i/n2.webp"></div>
   <div class="layer" id="L-n3" data-bg="i/n3.webp"><span class="paint" style="left:9%;top:80%;font-size:22px">Вій</span><img id="viyImg" src="i/viy.webp" alt=""></div>
+  <img id="vshadow" src="i/viyshadow.webp" alt="">
 </div>
 
 <canvas id="dark" aria-hidden="true"></canvas>
+<div id="lurk" aria-hidden="true"></div>
 <div id="flock" aria-hidden="true"></div>
 <canvas id="flame" aria-hidden="true"></canvas>
 <div id="night" aria-hidden="true"><p></p></div>
 <p id="sub" aria-live="polite"></p>
+<div id="cue" aria-hidden="true"></div>
+<img id="jump" src="i/beast.webp" alt="" aria-hidden="true">
 <div id="scream" aria-hidden="true"><img src="i/scream.webp" alt=""></div>
 
 <div id="end">
@@ -165,7 +183,9 @@ svg.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;str
       Звуки, Wikimedia Commons: Howling wind (Tvabutzku1234, CC0), Wolf howls (PD), Knocking on wood or door (stephan, PD),
       Door knocker audio (Mx. Granger, CC0), Medium rooster crowing (alys, PD), Pasos en escalera de caracol (Hippocampuz, CC BY-SA 4.0),
       Carrion Crow W1CDR0001425 (CC BY-SA 4.0), Creaky wooden casket (stephan, PD), Heavy breathing 2 (ezwa, PD),
-      Slam closet door и Scratching metal door (Gravity Sound, CC BY 4.0).<br>
+      Slam closet door и Scratching metal door (Gravity Sound, CC BY 4.0), Nosferatu thunderclap (Richard Humphries, CC BY 4.0),
+      Scream-c, Scream-d (Raspberry Pi Foundation, Andy Oakley, CC BY-SA 4.0).<br>
+      Глаза в темноте: Raccoon red eye (Bowlhover, общественное достояние), Tapetum-lucidum-001 (Mdf, CC BY-SA 3.0); зверь — фрагмент «Страшного суда» из Мшанца.<br>
       Изображения и звуки обработаны: кадрирование, цвет, громкость, длина. Лицензии CC BY-SA распространяются на изменённые файлы.
     </div>
   </div>
@@ -191,6 +211,8 @@ const A={ok:false,buf:{},
   const c=this.c=new AC();
   const comp=c.createDynamicsCompressor();comp.threshold.value=-14;comp.ratio.value=4;comp.connect(c.destination);
   this.m=c.createGain();this.m.gain.value=on?1:0;this.m.connect(comp);
+  const lim=c.createDynamicsCompressor();lim.threshold.value=-3;lim.ratio.value=20;lim.attack.value=.001;lim.connect(c.destination);
+  this.m2=c.createGain();this.m2.gain.value=on?1:0;this.m2.connect(lim);this.loud=c.createGain();this.loud.gain.value=1.6;this.loud.connect(this.m2);
   const len=c.sampleRate*3.4|0,ir=c.createBuffer(2,len,c.sampleRate);
   for(let ch=0;ch<2;ch++){const d=ir.getChannelData(ch);for(let i=0;i<len;i++){const k=i/len;d[i]=i<c.sampleRate*.015?0:(Math.random()*2-1)*Math.pow(1-k,3.2)}}
   this.rev=c.createConvolver();this.rev.buffer=ir;const rlp=c.createBiquadFilter();rlp.type='lowpass';rlp.frequency.value=2800;this.rev.connect(rlp);rlp.connect(this.m);
@@ -204,8 +226,8 @@ const A={ok:false,buf:{},
   this.drone();
  },
  set(p,v,tc=.3){if(this.ok&&p)p.setTargetAtTime(v,this.c.currentTime,tc)},
- toggle(v){if(!this.ok)return;this.set(this.m.gain,v?1:0,.08);if(v&&this.c.state==='suspended')this.c.resume()},
- out(node,{vol=1,pos=null,wet=.35,lp=0,move=null,when=0}){
+ toggle(v){if(!this.ok)return;this.set(this.m.gain,v?1:0,.08);this.set(this.m2.gain,v?1:0,.08);if(v&&this.c.state==='suspended')this.c.resume()},
+ out(node,{vol=1,pos=null,wet=.35,lp=0,move=null,when=0,bus=null}){
   const c=this.c;let n=node,f=null;
   if(lp){f=c.createBiquadFilter();f.type='lowpass';f.frequency.value=lp;n.connect(f);n=f}
   const g=c.createGain();g.gain.value=vol;n.connect(g);
@@ -216,7 +238,7 @@ const A={ok:false,buf:{},
     if(move)move.forEach(([x,y,z,at])=>{p.positionX.linearRampToValueAtTime(x,t+at);p.positionY.linearRampToValueAtTime(y,t+at);p.positionZ.linearRampToValueAtTime(z,t+at)})}
    else p.setPosition(...pos);
    g.connect(p)}
-  p.connect(this.m);
+  p.connect(bus==='loud'?this.loud:this.m);
   if(wet){const w=c.createGain();w.gain.value=wet;p.connect(w);w.connect(this.rev)}
   return{g,f};
  },
@@ -229,10 +251,10 @@ const A={ok:false,buf:{},
  },
  stop(h,fade=.5){if(!h||!this.ok)return;const t=this.c.currentTime;h.g.gain.cancelScheduledValues(t);h.g.gain.setTargetAtTime(0,t,Math.max(.005,fade/3));try{h.s.stop(t+fade+.3)}catch(e){}},
  noiseLoop(f,vol){const c=this.c,s=c.createBufferSource();s.buffer=this.nb;s.loop=true;const h=this.out(s,{vol,wet:0,lp:f});s.start();return{s,...h}},
- noise(dur,{type='bandpass',f=1000,q=1,vol=.5,att=.01,fTo=null,when=0,pos=null,move=null,wet=.4}={}){
+ noise(dur,{type='bandpass',f=1000,q=1,vol=.5,att=.01,fTo=null,when=0,pos=null,move=null,wet=.4,bus=null}={}){
   if(!this.ok)return;const c=this.c,t=c.currentTime+when,s=c.createBufferSource();s.buffer=this.nb;
   const fl=c.createBiquadFilter();fl.type=type;fl.frequency.value=f;fl.Q.value=q;s.connect(fl);
-  const h=this.out(fl,{vol:0,pos,move,wet,when});h.g.gain.setValueAtTime(.0001,t);h.g.gain.linearRampToValueAtTime(vol,t+att);h.g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  const h=this.out(fl,{vol:0,pos,move,wet,when,bus});h.g.gain.setValueAtTime(.0001,t);h.g.gain.linearRampToValueAtTime(vol,t+att);h.g.gain.exponentialRampToValueAtTime(.0001,t+dur);
   if(fTo)fl.frequency.exponentialRampToValueAtTime(fTo,t+dur);
   s.start(t,Math.random()*1.5);s.stop(t+dur+.05);
  },
@@ -264,13 +286,18 @@ const A={ok:false,buf:{},
   const h=this.out(am,{vol:0,pos:from,move:[[...to,dur]],wet:.45});
   h.g.gain.setValueAtTime(0,t);h.g.gain.linearRampToValueAtTime(vol,t+dur*.45);h.g.gain.linearRampToValueAtTime(0,t+dur);
   s.start(t,Math.random());lfo.start(t);s.stop(t+dur+.1);lfo.stop(t+dur+.1)},
- sting(){const P=[0,0,-.4];
-  this.play('slam',{vol:1,rate:.45,lp:2200,pos:P,wet:.6});
-  this.play('creak',{vol:1,rate:1.7,pos:P,wet:.5});
-  this.play('breath',{vol:1,rate:.5,offset:2,dur:1.8,pos:P,wet:.5});
-  this.noise(1.3,{f:2000,fTo:300,q:.6,vol:.6,att:.004,pos:P,wet:.6});
+ sting(){const P=[0,0,-.35],L='loud';
+  this.play('scream1',{vol:1,rate:.62,pos:P,wet:.5,bus:L});
+  this.play('scream2',{vol:.85,rate:.5,pos:[.3,0,-.4],wet:.6,bus:L,when:.06});
+  this.play('slam',{vol:1,rate:.45,lp:2200,pos:P,wet:.6,bus:L});
+  this.play('creak',{vol:.9,rate:1.7,pos:P,wet:.5,bus:L});
+  this.noise(1.4,{f:2200,fTo:300,q:.5,vol:.7,att:.003,pos:P,wet:.6,bus:L});
   const c=this.c,t=c.currentTime,o=c.createOscillator(),g=c.createGain();o.frequency.setValueAtTime(95,t);o.frequency.exponentialRampToValueAtTime(26,t+1.5);
-  g.gain.setValueAtTime(.9,t);g.gain.exponentialRampToValueAtTime(.001,t+1.6);o.connect(g);g.connect(this.m);o.start(t);o.stop(t+1.7)},
+  g.gain.setValueAtTime(1,t);g.gain.exponentialRampToValueAtTime(.001,t+1.6);o.connect(g);g.connect(this.loud);o.start(t);o.stop(t+1.7)},
+ jumpSting(pos){const L='loud';this.play('scream2',{vol:1,rate:.75,pos,wet:.4,bus:L});this.play('scream1',{vol:.7,rate:.55,pos,wet:.5,bus:L,when:.03});
+  this.play('slam',{vol:.9,rate:.6,lp:2500,pos,wet:.4,bus:L});this.noise(.6,{f:1500,fTo:400,q:.6,vol:.6,att:.003,pos,wet:.4,bus:L})},
+ knockBehind(){const sd=Math.random()<.5?-1:1,n=2+Math.floor(Math.random()*2);for(let i=0;i<n;i++)this.play('knock1',{vol:.85,rate:rnd(.85,1),pos:[sd*.9,0,1.1],wet:.18,lp:4000,when:i*rnd(.32,.42)})},
+ thunder(when=.8){this.play('thunder',{vol:.95,pos:[rnd(-6,6),4,-9],wet:.35,lp:3600,when})},
  hush(){['wind','room'].forEach(k=>this[k]&&this.set(this[k].g.gain,0,.02));this.droneTo(0,.02)}
 };
 
@@ -285,6 +312,9 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&skip)skip()});
 $('#intro').addEventListener('click',e=>{if(skip&&!e.target.closest('button'))skip()});
 function setSoundUI(v){const t=$('#sndTog');t.setAttribute('aria-pressed',v);t.querySelector('span').textContent=v?'Звук':'Без звука'}
 $('#sndTog').addEventListener('click',()=>{soundOn=!soundOn;setSoundUI(soundOn)});
+// story mode: «авто» (default) moves on by itself, «прокрутка» waits for the wheel
+let mode='auto';
+document.querySelectorAll('.mode button').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.m;document.querySelectorAll('.mode button').forEach(o=>o.setAttribute('aria-pressed',o===b))}));
 document.addEventListener('keydown',e=>{if((e.key==='m'||e.key==='ь')&&state!=='intro'){soundOn=!soundOn;A.toggle(soundOn)}});
 const JUMP=+((location.hash.match(/^#b=(\d+)/)||[])[1]||0);
 (async()=>{
@@ -403,20 +433,24 @@ const S=.3;let W,H,R0;
 function resize(){W=innerWidth;H=innerHeight;dark.width=Math.ceil(W*S);dark.height=Math.ceil(H*S);R0=Math.min(260,Math.max(180,Math.hypot(W,H)*.16))}
 addEventListener('resize',resize);
 const STOPS=[...Array(13)].map((_,i)=>{const k=i/12;return[k,`rgba(0,0,0,${(.97*Math.pow(1-k,1.6)*(1-.25*k*k)).toFixed(3)})`]});
-let lightK=0,flameK=0,smoke=0,spark=0,gut=0,gutT=0,gutDur=1,veil=null;
+let lightK=0,flameK=0,smoke=0,spark=0,gut=0,gutT=0,gutDur=1,veil=null,bolt=0;
 function drawDark(cx,cy,R,fy){
  const c=dc,w=dark.width,h=dark.height;
  c.globalCompositeOperation='source-over';c.clearRect(0,0,w,h);
  c.fillStyle=veil==null?'#000':`rgba(0,0,0,${veil})`;c.fillRect(0,0,w,h);
- const X=cx*S,Y=cy*S,r=R*S;if(r<1)return;
- c.globalCompositeOperation='destination-out';
- const g=c.createRadialGradient(X,Y,0,X,Y,r);STOPS.forEach(([k,v])=>g.addColorStop(k,v));
- c.fillStyle=g;c.beginPath();c.arc(X,Y,r,0,6.2832);c.fill();
- // warm glow only close to the flame (no brown wash over the whole circle)
- c.globalCompositeOperation='lighter';
- const gr=Math.max(1,r*.42),FY=fy*S,g2=c.createRadialGradient(X,FY,0,X,FY,gr);
- g2.addColorStop(0,`rgba(255,150,70,${(.14*flameK).toFixed(3)})`);g2.addColorStop(.45,`rgba(255,120,45,${(.04*flameK).toFixed(3)})`);g2.addColorStop(1,'rgba(255,100,30,0)');
- c.fillStyle=g2;c.beginPath();c.arc(X,FY,gr,0,6.2832);c.fill();
+ const X=cx*S,Y=cy*S,r=R*S;
+ if(r>=1){
+  c.globalCompositeOperation='destination-out';
+  const g=c.createRadialGradient(X,Y,0,X,Y,r);STOPS.forEach(([k,v])=>g.addColorStop(k,v));
+  c.fillStyle=g;c.beginPath();c.arc(X,Y,r,0,6.2832);c.fill();
+  // warm glow only close to the flame (no brown wash over the whole circle)
+  c.globalCompositeOperation='lighter';
+  const gr=Math.max(1,r*.42),FY=fy*S,g2=c.createRadialGradient(X,FY,0,X,FY,gr);
+  g2.addColorStop(0,`rgba(255,150,70,${(.14*flameK).toFixed(3)})`);g2.addColorStop(.45,`rgba(255,120,45,${(.04*flameK).toFixed(3)})`);g2.addColorStop(1,'rgba(255,100,30,0)');
+  c.fillStyle=g2;c.beginPath();c.arc(X,FY,gr,0,6.2832);c.fill();
+ }
+ // lightning: cold light through the windows
+ if(bolt>0){c.globalCompositeOperation='lighter';c.fillStyle=`rgba(140,160,215,${(.1*bolt).toFixed(3)})`;c.fillRect(0,0,w,h)}
  c.globalCompositeOperation='source-over';
 }
 function gutter(depth=.55,dur=1000){if(RM)depth*=.5;gut=depth;gutDur=dur/1000;gutT=gutDur;A.gust(.3+depth*.35,dur+300);setTimeout(()=>{smoke=Math.max(smoke,depth*.7)},dur*.5)}
@@ -448,6 +482,73 @@ function demon(){
  A.wings(to3(x0,y0),to3(x1,y1),dur/1000,near?.55:.28);
  const f=clamp((x-x0)/(x1-x0),.1,.9);
  setTimeout(()=>{leanImp+=(ltr?1:-1)*(near?1.6:.8);gutter(near?.5:.28,600)},f*dur);
+}
+
+/* ================= storm: lightning, thunder, and once or twice his shadow ================= */
+const shade=$('#vshadow');let nextBolt=1e12;
+async function lightning({shadow=false,big=false,delay=rnd(.4,1.6)}={}){
+ A.thunder(delay);setTimeout(()=>hit(big?1.4:.6),delay*1000+60);
+ if(RM)return;
+ if(shadow){shade.style.left=rnd(50,64)+'%';shade.style.height=(big?118:92)+'vh'}
+ const so=shadow?(big?.92:.8):0;
+ for(const[v,ms]of[[.16,70],[null,90],[.07,150]]){veil=v;bolt=v==null?0:1;shade.style.opacity=v==null?0:so;await sleep(ms)}
+ await tween(480,k=>{veil=.07+.93*k;bolt=1-k;shade.style.opacity=so*(1-k)});
+ veil=null;bolt=0;shade.style.opacity=0;
+}
+
+/* ================= someone else is here: rare, brief, never explained ================= */
+const lurkEl=$('#lurk'),jumpEl=$('#jump');let nextLurk=1e12,trapsLeft=0;
+const FORCE=/trap/.test(location.hash);
+function scheduleLurk(now,first){nextLurk=now+(FORCE&&first?2500:first?rnd(12000,20000):({n1:rnd(30000,48000),n2:rnd(16000,28000),n3:rnd(12000,22000)}[cur]||1e12))}
+function lurk(){
+ const r=Math.random();
+ if(cur!=='n1'&&trapsLeft>0&&(FORCE||r<.45)){trapsLeft--;return eyes(true)}
+ if(r<.4)eyes();else if(r<.55)edgeFigure();else if(r<.7)scurry();else if(r<.85)A.knockBehind();
+ else{const sd=Math.random()<.5?1:-1;A.wings([-4*sd,3,1.5],[4*sd,3,-1.5],rnd(1.4,2),.35)}
+}
+function eyes(trap=false){
+ // somewhere dark, away from the light. Most vanish when the light comes; some wait for it.
+ let ex,ey,n=0;do{ex=rnd(.08,.92)*W;ey=rnd(.12,.72)*H;n++}while(Math.hypot(ex-x,ey-y)<R0*1.7&&n<25);
+ const two=trap||Math.random()<.6,w=two?rnd(110,170):rnd(70,110),img=document.createElement('img');
+ img.src=two?'i/eyes1.webp':'i/eyes2.webp';img.alt='';img.style.cssText=`width:${w}px;left:${ex-w/2}px;top:${ey-w*.3}px`;
+ lurkEl.appendChild(img);
+ let alive=true;const life=trap?14000:rnd(1300,2700),t0=performance.now();
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{img.style.opacity=(trap?.7:rnd(.45,.85)).toFixed(2)}));
+ const kill=fast=>{if(!alive)return;alive=false;img.style.transition=`opacity ${fast?.07:.45}s`;img.style.opacity=0;setTimeout(()=>img.remove(),600);if(br)A.stop(br,.3)};
+ const blink=()=>{if(alive)img.animate([{transform:'scaleY(1)'},{transform:'scaleY(.06)'},{transform:'scaleY(1)'}],{duration:170})};
+ setTimeout(blink,life*rnd(.35,.6));if(trap){setTimeout(blink,3000);setTimeout(blink,7500)}
+ const br=trap?A.play('breath',{vol:.22,rate:.7,loop:true,fadeIn:2,pos:to3(ex,ey),wet:.35}):(Math.random()<.5?A.play('breath',{vol:.12,offset:rnd(0,6),dur:1.5,fadeIn:.4,pos:to3(ex,ey),wet:.4}):null);
+ const watch=()=>{
+  if(!alive)return;
+  if(state!=='lit'||finale)return kill(false);
+  const d=Math.hypot(ex-x,ey-y);
+  if(trap&&d<R0*.55){alive=false;img.remove();if(br)A.stop(br,.02);return jump(ex,ey)}
+  if(!trap&&d<R0*1.15)return kill(true);
+  if(performance.now()-t0>life)return kill(false);
+  requestAnimationFrame(watch)};watch();
+}
+// it was waiting for the light: lunges out of the dark at you
+async function jump(px,py){
+ busy++;A.jumpSting(to3(px,py));leanImp+=(px>x?-1:1)*2;gutter(.85,900);hit(2.4);
+ if(!RM){const cx=W/2,cy=H*.45,mx=(px+cx)/2,my=(py+cy)/2;
+  jumpEl.animate([{left:px+'px',top:py+'px',transform:'translate(-62%,-48%) scale(.3)',opacity:0,easing:'ease-out'},{left:mx+'px',top:my+'px',transform:'translate(-62%,-48%) scale(.9)',opacity:1,offset:.15},
+   {left:cx+'px',top:cy+'px',transform:'translate(-62%,-48%) scale(1.6)',opacity:1,offset:.75},{left:cx+'px',top:cy+'px',transform:'translate(-62%,-48%) scale(1.8)',opacity:0}],{duration:680})}
+ await sleep(1300);busy--;
+}
+function edgeFigure(){
+ // stands at the rim of the light for a breath, then is not there
+ const a=rnd(0,6.28),R=R0*lightK*.9,w=rnd(150,220),fx=x+Math.cos(a)*R,fy=y+Math.sin(a)*R*.7;
+ A.noise(.5,{f:500,fTo:1200,q:.7,vol:.18,att:.2,pos:to3(fx,fy),wet:.4});
+ const img=document.createElement('img');img.src=`i/demon${1+Math.floor(Math.random()*3)}.webp`;img.alt='';
+ img.style.cssText=`width:${w}px;filter:blur(1.5px);transform:translate(${fx-w/2}px,${fy-w/2}px) scaleX(${Math.random()<.5?-1:1})`;
+ flock.appendChild(img);setTimeout(()=>img.remove(),rnd(260,480));
+}
+function scurry(){
+ // something small runs across the floor at your feet
+ const ltr=Math.random()<.5,w=rnd(45,70),yy=y+rnd(50,110),x0=x+(ltr?-1:1)*R0,x1=x-(ltr?-1:1)*R0,img=document.createElement('img');
+ img.src='i/demon3.webp';img.alt='';img.style.cssText=`width:${w}px;filter:blur(1px)`;flock.appendChild(img);
+ img.animate([{transform:`translate(${x0}px,${yy}px) scaleX(${ltr?1:-1})`},{transform:`translate(${x1}px,${yy+rnd(-20,20)}px) scaleX(${ltr?1:-1})`}],{duration:rnd(380,520)}).onfinish=()=>img.remove();
+ for(let i=0;i<6;i++)A.noise(.025,{type:'highpass',f:rnd(2500,5000),vol:.05,att:.002,when:i*.07,pos:to3(x0+(x1-x0)*i/6,yy),wet:.3});
 }
 
 /* ================= narration ================= */
@@ -493,24 +594,25 @@ const BEATS=[
  {t:'Вдруг… среди тишины… с треском лопнула железная крышка гроба и поднялся мертвец.',ev:'crack'},
  {t:'Двери сорвались с петлей, и несметная сила чудовищ влетела в божью церковь.',ev:'swarm'},
  {t:'Все летало и носилось, ища повсюду философа.',ev:'search'},
- {t:'— Приведите Вия! ступайте за Вием! — раздались слова мертвеца.'},
+ {t:'— Приведите Вия! ступайте за Вием! — раздались слова мертвеца.',ev:'call'},
  {t:'И вдруг настала тишина в церкви; послышалось вдали волчье завыванье, и скоро раздались тяжелые шаги…',ev:'heavy'},
  {t:'Длинные веки опущены были до самой земли.'},
  {t:'— Подымите мне веки: не вижу! — сказал подземным голосом Вий…',ev:'lids'},
  {t:'«Не гляди!» — шепнул какой-то внутренний голос философу.',ev:'finale'}
 ];
-let bi=-1,gateAt=0,busy=0,pending=false,lastInput=0;
+let bi=-1,gateAt=0,busy=0,pending=false,lastInput=0,shownAt=0;
 const readMs=t=>clamp(1500+t.length*40,1900,6500);
 async function run(ev){busy++;try{await EV[ev]()}finally{busy--}}
 async function showBeat(i){
- bi=i;const b=BEATS[i];if(!b)return;
+ bi=i;const b=BEATS[i];if(!b)return;$('#cue').classList.remove('on');
  if(b.night){busy++;try{await nightChange(b.night,b.title)}finally{busy--}showBeat(i+1);return}
- say(b.t);gateAt=performance.now()+readMs(b.t)+600;lastInput=performance.now();
+ say(b.t);shownAt=lastInput=performance.now();gateAt=shownAt+readMs(b.t)+600;pending=false;
  if(b.ev)run(b.ev);
 }
 function advance(){
  if(state!=='lit'||finale)return;
- lastInput=performance.now();
+ const now=performance.now();if(now-shownAt<800)return;
+ lastInput=now;$('#cue').classList.remove('on');
  if(busy||performance.now()<gateAt){pending=true;return}
  pending=false;showBeat(bi+1);
 }
@@ -546,7 +648,7 @@ async function nightChange(id,title){
  prepare(id);const nxt={n1:'n2',n2:'n3'}[id];if(nxt)prepare(nxt);
  say('');
  await nightCard(title);
- cur=id;A.windTo({n1:.08,n2:.16,n3:.12}[id]);A.droneTo({n1:.035,n2:.06,n3:.09}[id]);
+ cur=id;scheduleLurk(performance.now(),id!=='n1');trapsLeft=id==='n1'?0:1;nextBolt=id==='n3'?performance.now()+rnd(14000,22000):1e12;A.windTo({n1:.08,n2:.16,n3:.12}[id]);A.droneTo({n1:.035,n2:.06,n3:.09}[id]);
  if(id==='n1'){const hr=new Date().getHours();$('#egg1').style.display=(hr>=0&&hr<4)?'block':'none'}
  if(flameK<.5)await relight();
  layers[id].classList.add('on');
@@ -576,23 +678,26 @@ const EV={
    setTimeout(()=>{leanImp+=-s*1.4;gutter(.45,700)},650);await sleep(1500)}
   A.play('slam',{vol:1,rate:.55,lp:900,pos:[0,-.5,-2],wet:.75});A.play('knock1',{rate:.5,vol:.6,lp:600,pos:[0,-.5,-2]});hit(1.8);await sleep(900)},
  rooster:async()=>{A.play('rooster',{vol:.55,lp:2600,pos:[-7,1,-9],wet:.25});A.windTo(.04);A.droneTo(.015,3);await sleep(2600)},
- locked:async()=>{await sleep(600);A.play('slam',{vol:.6,rate:.9,pos:[0,0,5],wet:.7,lp:1800});hit(.4);await sleep(500);A.play('door',{vol:.5,rate:.8,pos:[.4,0,5],wet:.6,lp:1600});await sleep(1200)},
+ locked:async()=>{await sleep(600);A.play('slam',{vol:.7,rate:.9,pos:[0,0,2.2],wet:.45,lp:1800});hit(.4);await sleep(500);A.play('door',{vol:.5,rate:.8,pos:[.4,0,5],wet:.6,lp:1600});await sleep(1200)},
  close:async()=>{const br=A.play('breath',{vol:0,offset:3,dur:5,pos:[.2,0,-.7],wet:.2});if(br)A.set(br.g.gain,.7,.6);gutter(.4,900);await sleep(2600)},
  wings:async()=>{A.windTo(.3);A.droneTo(.08,2);gutter(.6,1300);for(let i=0;i<5;i++){demon();await sleep(rnd(550,1000))}A.windTo(.16);await sleep(600)},
- windows:async()=>{A.play('knock3',{vol:.7,pos:[-5,1.5,-1],lp:3200,wet:.55});await sleep(1200);
+ windows:async()=>{lightning({delay:1.4});await sleep(500);A.play('knock3',{vol:.7,pos:[-5,1.5,-1],lp:3200,wet:.55});await sleep(1200);
   A.play('scratch',{vol:.5,pos:[5,1.5,-1.5],move:[[5,1.5,1.5,4]],lp:5000,wet:.6});demon();await sleep(1500);
   A.play('knock3',{vol:.6,pos:[5,1.5,-1.5],lp:3200,wet:.55,offset:1.8});await sleep(1400)},
- bang:async()=>{for(let i=0;i<5;i++){
-   A.play('slam',{vol:1,rate:rnd(.5,.66),lp:1300,pos:[rnd(-.6,.6),0,6],wet:.75});
-   A.play('knock1',{vol:.45,rate:rnd(.45,.55),lp:700,pos:[0,.5,6],wet:.6,when:.04});
-   hit(rnd(.9,1.3));if(i===2)gutter(.7,1000);await sleep(rnd(620,980))}
+ bang:async()=>{for(let i=0;i<6;i++){
+   const sd=rnd(-.5,.5);
+   A.play('slam',{vol:1,rate:rnd(.5,.66),lp:1700,pos:[sd,0,2.2],wet:.4});
+   A.play('knock1',{vol:.75,rate:rnd(.5,.6),lp:1200,pos:[sd,.2,1.8],wet:.25,when:.03});
+   if(i%2)A.play('knock1',{vol:.6,rate:rnd(.8,.95),pos:[-sd*2,.4,1.6],wet:.2,when:rnd(.25,.4)});
+   hit(rnd(.9,1.3));if(i===2)gutter(.7,1000);await sleep(rnd(560,900))}
   await sleep(500)},
  wolves:async()=>{wolvesBed=A.play('wolves',{vol:.4,lp:1300,fadeIn:2.5,pos:[-9,0,-11],wet:.35});await sleep(1500)},
- crack:async()=>{A.play('creak',{vol:1,rate:1.15,pos:[0,-.4,-2.4],wet:.55});A.play('slam',{vol:.85,rate:.75,pos:[0,-.4,-2.4],wet:.7});flash(2);hit(2);gutter(.8,1400);A.droneTo(.11,1);await sleep(1600)},
+ crack:async()=>{A.play('creak',{vol:1,rate:1.15,pos:[0,-.4,-2.4],wet:.55});A.play('slam',{vol:.85,rate:.75,pos:[0,-.4,-2.4],wet:.7});lightning({delay:.15});hit(2);gutter(.8,1400);A.droneTo(.11,1);await sleep(1600)},
  swarm:async()=>{A.windTo(.42);A.play('slam',{vol:1,rate:.7,pos:[0,0,6],wet:.8});hit(1.4);
   A.play('crow',{vol:.3,rate:.5,lp:1400,pos:[-6,3,-4],wet:.7,when:.6});A.play('crow',{vol:.25,rate:.45,lp:1200,pos:[6,3,-5],wet:.7,when:1.6});
   for(let i=0;i<9;i++){demon();await sleep(rnd(250,550))}A.windTo(.14);await sleep(500)},
  // the candle is blown out; in the dark something circles very close; then the match again
+ call:async()=>{await sleep(1600);await lightning({shadow:true,delay:1})},
  search:async()=>{await sleep(900);await blowOut(-1);
   A.play('steps',{vol:.9,offset:3,dur:5,lp:2400,pos:[2,-.5,0],move:around(1.3,1.6,.8,4.6),wet:.35});
   await sleep(1500);A.play('breath',{vol:.8,offset:5,dur:2.4,pos:[-.6,0,.4],wet:.15});
@@ -600,28 +705,25 @@ const EV={
   await sleep(2600);await relight()},
  heavy:async()=>{A.windTo(0);A.set(A.room.g.gain,.015,1);A.droneTo(.03,2);if(wolvesBed)A.set(wolvesBed.g.gain,0,1);await sleep(1600);
   A.play('wolves',{vol:.3,lp:900,pos:[8,0,-12],dur:5,fadeIn:1,offset:6,wet:.4});await sleep(1400);
-  for(let i=0;i<6;i++){const z=-12+i*1.8;A.play('knock1',{rate:.4,vol:.9,lp:420,pos:[0,-1,z],wet:.6,dur:.55});hit(.25+i*.12);gutter(.12+i*.03,500);await sleep(950)}},
+  for(let i=0;i<6;i++){const z=-12+i*1.8;A.play('knock1',{rate:.4,vol:.9,lp:420,pos:[0,-1,z],wet:.6,dur:.55});hit(.25+i*.12);gutter(.12+i*.03,500);await sleep(950)}
+  await lightning({shadow:true,big:true,delay:.25})},
  lids:async()=>{A.play('slam',{vol:.7,rate:.42,lp:300,pos:[0,-1,-2],wet:.85});A.droneTo(.14,4);gutter(.5,1300);await sleep(1600)},
- finale:async()=>{const br=A.play('breath',{vol:0,loop:true,pos:[0,0,-2],wet:.3});finale={t0:performance.now(),p:0,near:0,br}}
+ finale:async()=>{const br=A.play('breath',{vol:0,loop:true,pos:[0,0,-2],wet:.3});finale={t0:performance.now(),p:.24,br,ptx:tx,pty:ty,vx:0,vy:0};leanImp+=1.2}
 };
-async function flash(n=1){if(RM)return;for(let i=0;i<n;i++){veil=.3;await sleep(55);veil=null;await sleep(130)}}
-
 /* ================= finale ================= */
 let finale=null;const viy=$('#viyImg');let viyAt=[0,0],viyT=0;
 function viyPos(now){if(now-viyT>150){const r=viy.getBoundingClientRect();viyAt=[r.left+r.width/2,r.top+r.height*.42];viyT=now}return viyAt}
 async function endA(){
  const br=finale&&finale.br;finale=null;state='over';
- // he looked: the light is gone, the church holds its breath
+ // the light reached him: no pause, his face at once
  A.stop(br,.02);A.hush();if(wolvesBed)A.stop(wolvesBed,.02);
- lightK=0;flameK=0;smoke=0;say('');
- await sleep(RM?300:750);
  const img=screamEl.querySelector('img');
- screamEl.style.opacity=1;A.sting();hit(3.2);
+ screamEl.style.opacity=1;A.sting();hit(3.4);lightK=0;flameK=0;smoke=0;say('');
  if(!RM){
-  img.animate([{transform:'scale(1.02)'},{transform:'scale(1.32)'}],{duration:1500,easing:'cubic-bezier(.15,.8,.3,1)',fill:'forwards'});
-  await sleep(520);screamEl.style.opacity=0;await sleep(45);screamEl.style.opacity=1;hit(1.5);
-  await sleep(380);screamEl.style.opacity=0;await sleep(60);screamEl.style.opacity=1;
-  await sleep(450);
+  img.animate([{transform:'scale(1.12)'},{transform:'scale(1.42)'}],{duration:1300,easing:'cubic-bezier(.1,.9,.3,1)',fill:'forwards'});
+  await sleep(420);screamEl.style.opacity=0;await sleep(40);screamEl.style.opacity=1;hit(1.8);
+  await sleep(360);screamEl.style.opacity=0;await sleep(55);screamEl.style.opacity=1;
+  await sleep(650);
  }else await sleep(1400);
  screamEl.style.opacity=0;A.windTo(0);
  layers.n3.classList.remove('on');
@@ -652,6 +754,7 @@ $('#again').addEventListener('click',async()=>{
  viy.getAnimations().forEach(a=>a.cancel());viy.style.opacity=0;
  screamEl.querySelector('img').getAnimations().forEach(a=>a.cancel());
  Object.values(layers).forEach(l=>l.classList.remove('on','dawn'));
+ lurkEl.textContent='';flock.textContent='';trapsLeft=0;shade.style.opacity=0;bolt=0;nextLurk=nextBolt=1e12;
  cur='pro';bi=-1;pending=false;busy=0;wolvesBed=null;A.set(A.room.g.gain,.04,2);
  await sleep(1200);await ignite();
 });
@@ -666,7 +769,7 @@ async function ignite(){
  state='lit';B.classList.add('lit');
  A.windTo(.05);A.droneTo(.02,4);
  await sleep(900);
- if(JUMP&&bi<0){let n=0;for(let i=0;i<JUMP;i++)if(BEATS[i].night)n=i;const id=BEATS[n].night;prepare(id);cur=id;layers[id].classList.add('on');A.droneTo(.09,1);showBeat(JUMP);return}
+ if(JUMP&&bi<0){let n=0;for(let i=0;i<JUMP;i++)if(BEATS[i].night)n=i;const id=BEATS[n].night;prepare(id);cur=id;layers[id].classList.add('on');scheduleLurk(performance.now(),true);trapsLeft=1;A.droneTo(.09,1);showBeat(JUMP);return}
  showBeat(0);
 }
 
@@ -679,10 +782,12 @@ function frame(now){
  let gx=tx,gy=ty,follow=.16;
  if(state==='igniting'||!moved){gx=W/2;gy=H*.58}
  if(finale){
-  // a slow, even pull toward him; the hand gets heavier and trembles
-  const[vx0,vy0]=viyPos(now),k=clamp((now-finale.t0)/15000);
-  finale.p+=((.18+.5*ss(k))-finale.p)*Math.min(1,dt*1.2);
-  gx=tx+(vx0-tx)*finale.p+Math.sin(T*9.1)*2*k;gy=ty+(vy0-ty)*finale.p+Math.sin(T*7.3)*2*k;follow=.07;
+  // he pulls the gaze: the light drifts to him by itself; only dragging the hand away holds it back
+  const[vx0,vy0]=viyPos(now);finale.vx=vx0;finale.vy=vy0;
+  const ux=vx0-tx,uy=vy0-ty,ul=Math.hypot(ux,uy)||1,mdx=tx-finale.ptx,mdy=ty-finale.pty;finale.ptx=tx;finale.pty=ty;
+  const away=Math.max(0,-(mdx*ux+mdy*uy)/ul);
+  finale.p=clamp(finale.p+dt*.09-away*.0014);
+  gx=tx+(vx0-tx)*finale.p+Math.sin(T*9.1)*3*finale.p;gy=ty+(vy0-ty)*finale.p+Math.sin(T*7.3)*3*finale.p;follow=.12;
  }
  const ox=x,kk=1-Math.pow(1-follow,dt*60),dx=(gx-x)*kk,dy=(gy-y)*kk;x+=dx;y+=dy;moveAcc+=Math.abs(dx)+Math.abs(dy);
  vx+=((x-ox)/Math.max(dt,.001)-vx)*.1;leanImp*=Math.exp(-dt*2.2);leanS+=(clamp(-vx*.0015,-1.4,1.4)+leanImp-leanS)*.1;
@@ -710,16 +815,20 @@ function frame(now){
  if(FL)FL.draw({t:T,lean:leanS,h:hh,k:flameK,smoke,gust:clamp(gs+Math.abs(leanImp)*.25),spark});
 
  if(lit&&!finale&&!busy&&now>=gateAt&&bi>=0){
-  // the story waits for the reader, but not forever
-  if(pending||now-Math.max(lastInput,gateAt)>7000){pending=false;showBeat(bi+1)}
+  // auto: next line after the reading time; scroll: wait for the wheel, a quiet cue after a while
+  if(pending||(mode==='auto'&&now-gateAt>900)){pending=false;$('#cue').classList.remove('on');showBeat(bi+1)}
+  else if(mode==='scroll'&&now-Math.max(lastInput,gateAt)>5000)$('#cue').classList.add('on');
  }
+ if(lit&&!busy&&!finale&&now>nextLurk){lurk();scheduleLurk(now)}
+ if(lit&&!busy&&!finale&&now>nextBolt){lightning();nextBolt=now+rnd(24000,42000)}
  if(finale){
-  const[vx0,vy0]=viyPos(now);viy.style.opacity=1;
-  const d=Math.hypot(x-vx0,y-vy0),near=clamp(1-d/(W*.55));
-  if(finale.br)A.set(finale.br.g.gain,near*.9,.3);
-  if(near>.6&&Math.random()<dt*2)gutter(.25,500);
-  if(d<75){finale.near+=dt;if(finale.near>.45)endA()}else finale.near=Math.max(0,finale.near-dt*.5);
-  if(finale&&now-finale.t0>17000)endB();
+  viy.style.opacity=1;
+  const d=Math.hypot(x-finale.vx,y-finale.vy);
+  if(finale.br)A.set(finale.br.g.gain,clamp(finale.p*1.1)*.9,.3);
+  leanImp=clamp(leanImp+Math.sign(finale.vx-x)*dt*finale.p,-1.6,1.6);
+  if(finale.p>.6&&Math.random()<dt*2)gutter(.25,500);
+  if(finale.p>.985||d<60)endA();
+  else if(now-finale.t0>18000)endB();
  }
 }
 viy.style.left='66%';viy.style.top='20%';
