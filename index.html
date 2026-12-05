@@ -70,8 +70,11 @@ svg.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;str
 #night.on{opacity:1}
 #night p{font-family:var(--serif);font-size:17px;letter-spacing:.42em;text-transform:uppercase;color:#8d8a84;padding-left:.42em}
 
-/* he looks back */
-#scream{position:fixed;inset:0;width:100%;height:100%;z-index:30;opacity:0;pointer-events:none;background:#000;display:block}
+
+/* he looks at you */
+#scream{position:fixed;inset:-4%;z-index:30;background:#000;opacity:0;pointer-events:none;overflow:hidden;will-change:transform}
+#scream img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:52% 40%;transform-origin:52% 43%;
+  -webkit-mask-image:radial-gradient(ellipse 58% 70% at 52% 45%,#000 40%,transparent 92%);mask-image:radial-gradient(ellipse 58% 70% at 52% 45%,#000 40%,transparent 92%)}
 
 #end{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:0 8vw;opacity:0;visibility:hidden;transition:opacity 1.8s ease,visibility 0s linear 1.8s;background:#000}
 #end.on{opacity:1;visibility:visible;transition:opacity 1.8s ease,visibility 0s}
@@ -133,7 +136,8 @@ svg.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;str
 <div id="night" aria-hidden="true"><p></p></div>
 <p id="sub" aria-live="polite"></p>
 <div id="cue" aria-hidden="true"></div>
-<canvas id="scream" aria-hidden="true"></canvas>
+
+<div id="scream" aria-hidden="true"><img src="i/scream.webp" alt=""></div>
 
 <div id="end">
   <div class="box">
@@ -146,21 +150,39 @@ svg.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;str
       <button class="tog" id="credBtn" type="button" aria-expanded="false">Источники</button>
     </div>
     <div id="credits">
+      <div class="ru">
       Текст: Н. В. Гоголь, «Вий» (ред. 1842), Викитека — общественное достояние.<br>
       Иконостас деревянной церкви в Подгайчиках — фото Stanislav Klosovskyi, CC BY-SA 4.0.<br>
       «Страшный суд», 1560-е, с. Мшанец (и вырезанные из неё фигуры бесов) — фото Dobrogroza, CC BY-SA 4.0.<br>
       «Страшный суд», Украина (стена третьей ночи) — Wikimedia Commons, CC BY 4.0.<br>
-      Вий — дьявол с фрески «Страшного суда», фото Petar Milošević, общественное достояние.<br>
-      Тень птицы — «Silhouette of a Crow in flight», Abdullah Alshowaiey, CC BY 4.0.<br>
+      Лицо Вия и его тень во время молнии — дьявол с фрески «Страшного суда», фото Petar Milošević, общественное достояние.<br>
+      Таракан: Periplaneta americana, Bidibidi (Oliversamson1, CC0), вырезан.<br>
       Звуки freesound.org (CC0): спичка и свеча — JarredGibb, Reitanna, roisin.gleeson; ветер в пустой церкви — Tonmeister88;
-      дождь — allrealsound; гром — loganzsound; крылья — martian, philberts; сердце — greyseraphim; шёпот — dimbark1;
+      дождь — allrealsound; гром — loganzsound, cognito perceptu; свист — qubodup, Halgrimm; капля — paespedro; крылья — martian, philberts; сердце — greyseraphim; шёпот — dimbark1;
       вздох — HorrorAudio; крики — AderuMoro, analogchill; удар — Unaxete; стук в дверь — jhumbucker, mrh4hn;
-      волки — Paresh, NaturesTemper; вороны — straget; скрип пола — Rudmer_Rotteveel.<br>
+      волки — Paresh, NaturesTemper; вороны — straget; скрип пола — Rudmer_Rotteveel;
+      шаги Вия — RobHorror240; рык — quadraslayer, uagadugu; голос из-под пола и рык — Voices_Of_Marz; удар гроба — kyles; падение — leonelmail; дверь — qubodup; тараканы — ThabzMalik.<br>
+      Звук «Braam» — unfa (freesound.org, CC BY 4.0).<br>
       Звуки Wikimedia Commons: Nosferatu thunderclap (Richard Humphries, CC BY 4.0), Knocking on wood or door (stephan, PD),
       Door knocker audio (Mx. Granger, CC0), Medium rooster crowing (alys, PD), Pasos en escalera de caracol (Hippocampuz, CC BY-SA 4.0),
       Creaky wooden casket (stephan, PD), Heavy breathing 2 (ezwa, PD), Slam closet door и Scratching metal door (Gravity Sound, CC BY 4.0).<br>
-      Глаз — футаж «глаза на чёрном фоне», один глаз вырезан, фон убран.<br>
       Изображения и звуки обработаны: кадрирование, цвет, громкость, длина. Лицензии CC BY-SA распространяются на изменённые файлы.
+      </div>
+      <div class="en" hidden>
+      Text: N. V. Gogol, “Viy” (1842 edition), Wikisource — public domain; English translation by rovpath.<br>
+      Iconostasis of the wooden church in Pidhaichyky — photo Stanislav Klosovskyi, CC BY-SA 4.0.<br>
+      “The Last Judgment”, 1560s, Mshanets (and the imps cut from it) — photo Dobrogroza, CC BY-SA 4.0.<br>
+      “The Last Judgment”, Ukraine (wall of the third night) — Wikimedia Commons, CC BY 4.0.<br>
+      Viy’s face and his shadow in the lightning — the devil of a “Last Judgment” fresco, photo Petar Milošević, public domain.<br>
+      Cockroach: Periplaneta americana, Bidibidi (Oliversamson1, CC0), cut out.<br>
+      Sounds from freesound.org (CC0): JarredGibb, Reitanna, roisin.gleeson, Tonmeister88, allrealsound, loganzsound, cognito perceptu, martian, philberts,
+      greyseraphim, dimbark1, HorrorAudio, AderuMoro, analogchill, Unaxete, jhumbucker, mrh4hn, Paresh, NaturesTemper, straget, Rudmer_Rotteveel,
+      RobHorror240, quadraslayer, uagadugu, Voices_Of_Marz, kyles, leonelmail, qubodup, Halgrimm, paespedro, ThabzMalik. “Braam” — unfa (CC BY 4.0).<br>
+      Sounds from Wikimedia Commons: Nosferatu thunderclap (Richard Humphries, CC BY 4.0), Knocking on wood or door (stephan, PD), Door knocker audio (Mx. Granger, CC0),
+      Medium rooster crowing (alys, PD), Pasos en escalera de caracol (Hippocampuz, CC BY-SA 4.0), Creaky wooden casket (stephan, PD), Heavy breathing 2 (ezwa, PD),
+      Slam closet door and Scratching metal door (Gravity Sound, CC BY 4.0).<br>
+      Images and sounds were edited: cropped, recoloured, levelled, trimmed. CC BY-SA licences apply to the edited files.
+    </div>
     </div>
   </div>
 </div>
@@ -176,6 +198,37 @@ const clamp=(v,a=0,b=1)=>v<a?a:v>b?b:v, rnd=(a,b)=>a+Math.random()*(b-a), pick=a
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const oc=t=>1-Math.pow(1-t,3), io=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2, ss=t=>t*t*(3-2*t);
 function tween(ms,fn,ease=io){return new Promise(r=>{const t0=performance.now();const f=n=>{const k=clamp((n-t0)/ms);fn(ease(k));k<1?requestAnimationFrame(f):r()};requestAnimationFrame(f)})}
+/* ================= language: Russian for a Russian browser, English for everyone else ================= */
+let LANG=/^ru\b|^ru-/i.test((navigator.languages&&navigator.languages[0])||navigator.language||'')?'ru':'en';
+const EN={'Звук':'Sound','Без звука':'No sound','Конец':'The end','Тайный конец':'Secret ending','Хома глянул.':'Khoma looked.','Вы не глянули.':'You did not look.',
+ 'Он посмотрел — и его увидели. Вам смотреть было не обязательно.':'He looked — and he was seen. You did not have to look.',
+ 'Хома не выдержал. Вы — выдержали до вторых петухов.':'Khoma could not bear it. You held out until the second cock-crow.'};
+const TX=t=>LANG==='en'?(EN[t]??t):t;
+const UI=[ // selector, property, Russian, English
+ ['#s-phones .phones p','textContent','Для полного погружения рекомендуем наушники','For full immersion, put on headphones'],
+ ['#s-warn','aria-label','Предупреждение','Warning'],
+ ['#s-warn .mode','aria-label','Сюжет','Story'],['#s-warn .mode span','textContent','Сюжет','Story'],
+ ['#s-warn .mode [data-m=auto]','textContent','авто','auto'],['#s-warn .mode [data-m=scroll]','textContent','прокрутка','scroll'],
+ ['#s-warn .box .h','textContent','Предупреждение','Warning'],
+ ['#s-warn .box p:nth-of-type(2)','innerHTML','Сайт содержит сцены, которые могут вас напугать: <b>внезапные звуки</b>, <b>резкие вспышки света</b> и <b>неожиданно появляющиеся изображения</b>.','This site contains scenes that may frighten you: <b>sudden sounds</b>, <b>bright flashes of light</b> and <b>images that appear without warning</b>.'],
+ ['#s-warn .box p:nth-of-type(3)','textContent','Не рекомендуется людям с фоточувствительной эпилепсией и сердечно-сосудистыми заболеваниями.','Not recommended for people with photosensitive epilepsy or heart conditions.'],
+ ['#s-warn .seg','aria-label','Язык','Language'],
+ ['#go','textContent','Продолжить','Continue'],
+ ['#s-pres .presents','textContent','rovpath представляет','rovpath presents'],
+ ['#s-epi .epi p:first-child','textContent','Вий — есть колоссальное создание простонародного воображения. Таким именем называется у малороссиян начальник гномов, у которого веки на глазах идут до самой земли. Вся эта повесть есть народное предание.','Viy is a colossal creation of the folk imagination. That is what the Little Russians call the chief of the gnomes, whose eyelids reach down to the very ground. The whole story is a folk legend.'],
+ ['#s-epi .by','textContent','Н. В. Гоголь, «Вий», 1835','N. V. Gogol, “Viy”, 1835'],
+ ['#end .meta','textContent','Н. В. Гоголь, «Вий». Концепт-сайт rovpath.','N. V. Gogol, “Viy”. A concept site by rovpath.'],
+ ['#again','textContent','Начать заново','Start again'],['#credBtn','textContent','Источники','Sources']];
+function applyLang(){
+ document.documentElement.lang=LANG;document.title=LANG==='en'?'Viy — three nights in the church':'Вий — три ночи в церкви';
+ UI.forEach(([q,p,ru,en])=>{const e=document.querySelector(q);if(!e)return;const v=LANG==='en'?en:ru;p==='textContent'||p==='innerHTML'?e[p]=v:e.setAttribute(p,v)});
+ const cr=document.querySelector('#credits');if(cr){cr.querySelector('.ru').hidden=LANG==='en';cr.querySelector('.en').hidden=LANG!=='en'}
+ const t=document.querySelector('#sndTog span');if(t)t.textContent=TX(t.getAttribute('aria-pressed')==='false'||document.querySelector('#sndTog').getAttribute('aria-pressed')==='false'?'Без звука':'Звук');
+ document.querySelectorAll('#s-warn .seg button').forEach((b,i)=>{b.disabled=false;b.removeAttribute('title');b.setAttribute('aria-pressed',(i===1)===(LANG==='en'))});
+ try{endText()}catch(e){}
+}
+document.querySelectorAll('#s-warn .seg button').forEach((b,i)=>b.addEventListener('click',()=>{LANG=i?'en':'ru';applyLang()}));
+applyLang();
 const loadImg=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src});
 
 /* ================= sound: a wooden church around the listener =================
@@ -191,7 +244,7 @@ const A={ok:false,buf:{},
   const len=c.sampleRate*3.6|0,ir=c.createBuffer(2,len,c.sampleRate);
   for(let ch=0;ch<2;ch++){const d=ir.getChannelData(ch);for(let i=0;i<len;i++){const k=i/len;d[i]=i<c.sampleRate*.018?0:(Math.random()*2-1)*Math.pow(1-k,3.4)}}
   this.rev=c.createConvolver();this.rev.buffer=ir;const rlp=c.createBiquadFilter();rlp.type='lowpass';rlp.frequency.value=2600;this.rev.connect(rlp);rlp.connect(this.m);
-  const n=c.sampleRate*2|0,nb=c.createBuffer(1,n,c.sampleRate),d=nb.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;this.nb=nb;
+  
   this.ok=true;
   const S=window.SND||{};
   await Promise.all(Object.keys(S).map(async k=>{
@@ -199,8 +252,6 @@ const A={ok:false,buf:{},
   // beds: wind in an empty church by a window, rain on the roof, room tone, a low drone that grows night by night
   this.wind=this.play('wind',{loop:true,vol:0,lp:2400,wet:.25,pos:[-4,2,-3]});this.windBase=0;
   this.rain=this.play('rain',{loop:true,vol:0,lp:1600,wet:.12,pos:[0,6,1]});
-  this.room=this.noiseLoop(110,.035);
-  this.drone();
  },
  set(p,v,tc=.3){if(this.ok&&p)p.setTargetAtTime(v,this.c.currentTime,tc)},
  toggle(v){if(!this.ok)return;this.set(this.m.gain,v?1:0,.08);this.set(this.m2.gain,v?1:0,.08);if(v&&this.c.state==='suspended')this.c.resume()},
@@ -225,24 +276,20 @@ const A={ok:false,buf:{},
   const h=this.out(s,o),t=c.currentTime+(o.when||0);
   if(o.fadeIn){h.g.gain.setValueAtTime(0,t);h.g.gain.linearRampToValueAtTime(o.vol??1,t+o.fadeIn)}
   const off=Math.min(o.offset||0,Math.max(0,this.buf[k].duration-.2));
-  o.loop?s.start(t,off):s.start(t,off,o.dur);return{s,...h};
+  if(o.loop)s.start(t,off);
+  else if(o.dur){
+   // never cut a clip: a cut part fades out over its last third (max 0.6 s)
+   const rate=o.rate||1,len=Math.min(o.dur,this.buf[k].duration-off)/rate,fo=Math.min(.6,len*.35),te=t+len;
+   h.g.gain.setTargetAtTime(0,Math.max(t+(o.fadeIn||0),te-fo),fo/4);
+   s.start(t,off);s.stop(te+.05);
+  }else s.start(t,off);
+  return{s,...h};
  },
  stop(h,fade=.5){if(!h||!this.ok)return;const t=this.c.currentTime;h.g.gain.cancelScheduledValues(t);h.g.gain.setTargetAtTime(0,t,Math.max(.005,fade/3));try{h.s.stop(t+fade+.3)}catch(e){}},
- noiseLoop(f,vol){const c=this.c,s=c.createBufferSource();s.buffer=this.nb;s.loop=true;const h=this.out(s,{vol,wet:0,lp:f});s.start();return{s,...h}},
- noise(dur,{type='bandpass',f=1000,q=1,vol=.5,att=.01,fTo=null,when=0,pos=null,move=null,wet=.4,bus=null}={}){
-  if(!this.ok)return;const c=this.c,t=c.currentTime+when,s=c.createBufferSource();s.buffer=this.nb;
-  const fl=c.createBiquadFilter();fl.type=type;fl.frequency.value=f;fl.Q.value=q;s.connect(fl);
-  const h=this.out(fl,{vol:0,pos,move,wet,when,bus});h.g.gain.setValueAtTime(.0001,t);h.g.gain.linearRampToValueAtTime(vol,t+att);h.g.gain.exponentialRampToValueAtTime(.0001,t+dur);
-  if(fTo)fl.frequency.exponentialRampToValueAtTime(fTo,t+dur);
-  s.start(t,Math.random()*1.5);s.stop(t+dur+.05);
- },
- drone(){const c=this.c,lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=120;lp.Q.value=2;
-  [41.2,41.5,61.7].forEach(f=>{const o=c.createOscillator();o.type='sawtooth';o.frequency.value=f;o.connect(lp);o.start()});
-  const lfo=c.createOscillator(),ld=c.createGain();lfo.frequency.value=.06;ld.gain.value=45;lfo.connect(ld);ld.connect(lp.frequency);lfo.start();
-  this.dr=c.createGain();this.dr.gain.value=0;lp.connect(this.dr);this.dr.connect(this.m);const w=c.createGain();w.gain.value=.5;this.dr.connect(w);w.connect(this.rev)},
- droneTo(v,tc=3){this.set(this.dr&&this.dr.gain,v,tc)},
  windTo(v,tc=1.6){this.windBase=v;if(this.wind)this.set(this.wind.g.gain,v,tc)},
- rainTo(v,tc=3){if(this.rain)this.set(this.rain.g.gain,v,tc)},
+ rainTo(v,tc=3){this.rainBase=v;if(this.rain)this.set(this.rain.g.gain,v,tc)},
+ // a strike pushes the beds down for a moment, so the crack lands in silence
+ duck(when,to){['wind','rain'].forEach(k=>{const h=this[k];if(!h)return;const g=h.g.gain,t=this.c.currentTime+when,v=k==='wind'?this.windBase:(this.rainBase||0);g.cancelScheduledValues(t);g.setTargetAtTime(v*to,t,.03);g.setTargetAtTime(v,t+2.4,1.2)})},
  gust(v=.55,ms=1800){if(!this.ok||!this.wind)return;const g=this.wind.g.gain,f=this.wind.f.frequency,t=this.c.currentTime;
   g.cancelScheduledValues(t);g.setTargetAtTime(Math.max(v,this.windBase),t,.25);g.setTargetAtTime(this.windBase,t+ms/1000,.9);
   f.cancelScheduledValues(t);f.setTargetAtTime(5000,t,.3);f.setTargetAtTime(2400,t+ms/1000,1)},
@@ -251,22 +298,30 @@ const A={ok:false,buf:{},
  wickOn(){if(this.wk||!this.ok)return;this.wk=this.play('wick',{loop:true,vol:0,pos:[0,-.25,-.4],wet:.03});if(this.wk)this.set(this.wk.g.gain,.2,1.2)},
  wickOff(f=.3){if(this.wk){this.stop(this.wk,f);this.wk=null}},
  blow(){this.play('blow',{vol:.75,pos:[.1,-.1,-.35],wet:.2})},
- sputter(){this.noise(.04,{type:'highpass',f:rnd(1800,3500),vol:rnd(.012,.035),att:.003,pos:[0,-.2,-.6],wet:.05})},
  // thunder: recordings only. far = Nosferatu thunderclap, close = a real close strike
- thunder(when=.8,big=false){this.play(big?'thunder2':'thunder',{vol:big?1.1:1,pos:[rnd(-6,6),4,big?-4:-9],wet:.35,lp:big?7000:3600,when})},
+ // thunder: the crack is the accent (a real close strike on the loud bus), a far rumble rolls on after it
+ thunder(when=.8,big=false){
+  this.play(big?'thunder3':pick(['thunder2','thunder3']),{vol:big?1.05:.8,pos:[rnd(-3,3),3,big?-2.5:-4.5],wet:.3,lp:big?10000:6500,when,bus:'loud'});
+  this.play('thunder',{vol:big?.5:.4,lp:1600,pos:[rnd(-6,6),4,-9],wet:.5,when:when+.5,dur:7,fadeIn:.8});
+  this.duck(when,big?.2:.4)},
  wingsPass(from,to,dur,vol=.5){this.play(Math.random()<.5?'wings':'flap',{vol,offset:rnd(0,6),dur:dur+.4,fadeIn:.12,pos:from,move:[[...to,dur]],wet:.4})},
  knockBehind(){const sd=Math.random()<.5?-1:1,n=2+Math.floor(Math.random()*2);for(let i=0;i<n;i++)this.play('knock1',{vol:.85,rate:rnd(.85,1),pos:[sd*.9,0,1.1],wet:.18,lp:4000,when:i*rnd(.32,.42)})},
  breathEar(v=.4){this.play('breath',{vol:v,offset:rnd(0,7),dur:2.2,fadeIn:.5,pos:[Math.random()<.5?-.45:.45,0,.3],wet:.08})},
  whisperEar(v=.5){this.play('whisper',{vol:v,offset:rnd(0,10),dur:3.2,fadeIn:.5,pos:[Math.random()<.5?-.55:.55,.1,.2],wet:.12})},
  stepsBehind(){Math.random()<.5?this.play('floor',{vol:.6,rate:rnd(.8,.95),pos:[rnd(-2.5,2.5),-.6,rnd(1.6,3)],wet:.45}):this.play('steps',{vol:.5,offset:rnd(2,10),dur:2.5,fadeIn:.3,lp:2200,pos:[rnd(-3,3),-.5,rnd(1.5,3)],wet:.4})},
- sting(){const c=this.c,t=c.currentTime,L='loud',P=[0,0,-.3];
-  this.play('sting',{vol:1.15,pos:P,wet:.25,bus:L});
-  this.play('shriek',{vol:.75,rate:.92,pos:[.35,.2,-.4],wet:.45,bus:L,dur:2.4});
-  this.play('scream',{vol:.6,rate:.62,pos:[-.35,0,-.5],wet:.55,bus:L});
-  this.play('thunder2',{vol:.9,pos:[0,1,-2],wet:.3,bus:L});
-  const o=c.createOscillator(),sg=c.createGain();o.frequency.setValueAtTime(90,t);o.frequency.exponentialRampToValueAtTime(24,t+1.6);
-  sg.gain.setValueAtTime(.9,t);sg.gain.exponentialRampToValueAtTime(.001,t+1.7);o.connect(sg);sg.connect(this.loud);o.start(t);o.stop(t+1.8)},
- hush(){['wind','rain','room'].forEach(k=>this[k]&&this.set(this[k].g.gain,0,.02));this.droneTo(0,.02);this.wickOff(.05)}
+ // he looks at you: one hit, built like a film cue. A braam (low brass) + a dry impact as the body,
+ // his own roar pitched down right in your face, a growl under it, a falling sub; the church rings after
+ sting(){const c=this.c,t=c.currentTime,L='loud';
+  this.play('braam',{vol:.78,pos:[0,.2,-1.2],wet:.45,bus:L});
+  this.play('hit',{vol:.62,pos:[0,0,-.7],wet:.5,bus:L});
+  this.play('roar',{vol:.72,rate:.74,pos:[.08,.05,-.28],wet:.38,bus:L,dur:3.4});
+  this.play('dgrowl',{vol:.55,pos:[-.2,-.2,-.35],wet:.4,bus:L,dur:3.2,when:.04});
+  this.play('thunder3',{vol:.55,pos:[0,1,-1.5],wet:.3,bus:L,lp:2500,dur:4})},
+ // his steps: a real giant stomp, far = muffled; his voice from under the floor
+ stomp(z,v=1){this.play('stomp',{vol:v,lp:clamp(300+(12+z)*110,300,2200),pos:[0,-1,z],wet:.55})},
+ underVoice(){this.play('voice',{vol:1,lp:1800,pos:[0,-1.4,-2.6],wet:.7,dur:3.2,fadeIn:.15})},
+ skitter(px,py){this.play('skitter',{vol:.5,offset:rnd(0,3),dur:.8,lp:7000,pos:to3(px,py),wet:.15})},
+ hush(){['wind','rain'].forEach(k=>this[k]&&this.set(this[k].g.gain,0,.02));this.wickOff(.05)}
 };
 
 /* ================= intro (approved, unchanged) ================= */
@@ -278,7 +333,7 @@ let skip=null;
 const waitOrSkip=ms=>new Promise(r=>{const t=setTimeout(r,ms);skip=()=>{clearTimeout(t);r()}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&skip)skip()});
 $('#intro').addEventListener('click',e=>{if(skip&&!e.target.closest('button'))skip()});
-function setSoundUI(v){const t=$('#sndTog');t.setAttribute('aria-pressed',v);t.querySelector('span').textContent=v?'Звук':'Без звука'}
+function setSoundUI(v){const t=$('#sndTog');t.setAttribute('aria-pressed',v);t.querySelector('span').textContent=v?TX('Звук'):TX('Без звука')}
 $('#sndTog').addEventListener('click',()=>{soundOn=!soundOn;setSoundUI(soundOn)});
 // story mode: «авто» (default) moves on by itself, «прокрутка» waits for the wheel
 let mode='auto';
@@ -397,17 +452,16 @@ void main(){
 
 /* ================= the church: lit by the candle (WebGL) =================
    wall photo -> relief from its own brightness -> point light at the flame (falloff, warm, flicker, glints on gilding)
-   + shadows of what flies between the candle and the wall + lightning through the windows + one eye in the half-dark */
-const glc=$('#gl'),SC=.72,OS=.25;
+   + what lives in the dark + shadows of what flies past the candle + lightning through the windows + Viy himself, raymarched */
+const glc=$('#gl'),OS=.25;let SC=.72,perfT=0,perfN=0;
 let W=innerWidth,H=innerHeight,R0=220;
 const G=(()=>{
  const gl=glc.getContext('webgl',{alpha:false,antialias:false,depth:false,stencil:false});if(!gl)return null;
  const fs=`precision mediump float;
-uniform sampler2D wall,viyT,eyeV,eyeM,occ;
+uniform sampler2D wall,occ,spr,viyT;
 uniform vec2 res,wallSz;uniform float sc;
-uniform vec4 wallX,L,viyR,eyeR;
-uniform float bolt,dawn,viyK,eyeK,eyeOpen,hasWall,occOn,flameK,wallK;
-uniform vec3 eyeTint;
+uniform vec4 wallX,L,viyR,vA;
+uniform float bolt,dawn,viyK,hasWall,occOn,sprOn,flameK,wallK,blk;
 float lum(vec3 c){return dot(c,vec3(.299,.587,.114));}
 void main(){
  vec2 px=vec2(gl_FragCoord.x,res.y*sc-gl_FragCoord.y)/sc;
@@ -422,8 +476,10 @@ void main(){
   gild=smoothstep(.4,.85,mx)*smoothstep(.12,.4,mx-mn)*step(alb.b,alb.g);
   alb=mix(alb,vec3(lum(alb)),.18+dawn*.4)*.9*wallK;
  }
+ /* Viy: the devil of the fresco, breathing; in the finale his lids creep open (dark slits widen) */
  if(viyK>.001){
   vec2 q=(px-viyR.xy)/viyR.zw;
+  float br=vA.w;q=(q-vec2(.5,.62))/(1.+br*.018*vec2(1.,.6))+vec2(.5,.62);q.x+=sin(vA.x*.7)*.004*(1.-q.y);
   if(q.x>0.&&q.x<1.&&q.y>0.&&q.y<1.){
    vec3 v=texture2D(viyT,q).rgb;
    float m=(1.-smoothstep(.3,.5,length((q-vec2(.5,.46))*vec2(1.,1.08))))*viyK;
@@ -431,16 +487,8 @@ void main(){
    alb=mix(alb,v,m);N=normalize(mix(N,vec3(0.,0.,1.),m*.6));gild*=1.-m;
   }
  }
- float em=0.;
- if(eyeK>.001){
-  vec2 q=(px-eyeR.xy)/eyeR.zw;
-  if(q.x>0.&&q.x<1.&&q.y>0.&&q.y<1.){
-   float yo=(q.y-.5)/max(eyeOpen,.02)+.5;
-   float m=(yo>0.&&yo<1.)?texture2D(eyeM,vec2(q.x,yo)).r*eyeK:0.;
-   vec3 ev=texture2D(eyeV,q).rgb*eyeTint;
-   alb=mix(alb,ev*1.9,m);N=normalize(mix(N,vec3(0.,0.,1.),m));gild*=1.-m;em=m;
-  }
- }
+ /* what lives in the dark: devils, imps, roaches - lit by the same candle as the wall */
+ if(sprOn>.5){vec4 s=texture2D(spr,px/res);alb=mix(alb,s.rgb,s.a);N=normalize(mix(N,vec3(0.,0.,1.),s.a*.8));gild*=1.-s.a;}
  vec2 d=L.xy-px;float r=length(d)/max(L.z,1.);
  float att=exp(-r*r*1.3)*(1.-smoothstep(.9,2.1,r)*.85)*(1.-smoothstep(1.6,2.3,r));
  vec3 Lv=normalize(vec3(d,150.));
@@ -449,9 +497,8 @@ void main(){
  vec2 ou=px/res,o=vec2(0.);
  if(occOn>.5){vec2 t=vec2(4.)/res;
   o=(texture2D(occ,ou).rg*2.+texture2D(occ,ou+vec2(t.x,0.)).rg+texture2D(occ,ou-vec2(t.x,0.)).rg+texture2D(occ,ou+vec2(0.,t.y)).rg+texture2D(occ,ou-vec2(0.,t.y)).rg)/6.;}
- att=mix(att,max(att,exp(-r*r*.42)*.5),clamp(em*3.,0.,1.));
  vec3 cl=vec3(1.,.66,.37)*L.w*att*(1.-o.r*.9);
- vec3 col=alb*cl*(dif*1.22+em*.35)+cl*sp*.75;
+ vec3 col=alb*cl*dif*1.22+cl*sp*.75;
  float fg=length(d)/max(L.z*.28,1.);col+=vec3(1.,.5,.2)*exp(-fg*fg)*.05*flameK;
  if(bolt>.001){
   float up=1.-px.y/res.y;
@@ -459,18 +506,19 @@ void main(){
   col+=mix(alb,vec3(lum(alb)),.6)*bl*.85*(.5+.5*max(dot(N,normalize(vec3(-.35,-.55,.75))),0.));
  }
  if(dawn>.001)col+=alb*vec3(.47,.5,.57)*dawn*(.5+.5*(1.-px.y/res.y));
- gl_FragColor=vec4(pow(col,vec3(1.06)),1.);
+ col*=1.-blk;
+ gl_FragColor=vec4(pow(max(col,0.),vec3(1.06)),1.);
 }`;
  const sh=(type,src)=>{const o=gl.createShader(type);gl.shaderSource(o,src);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(o));return o};
  let pr;try{pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);gl.useProgram(pr)}catch(e){console.warn(e);return null}
  const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
  const al=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(al);gl.vertexAttribPointer(al,2,gl.FLOAT,false,0,0);
- const U={};['wall','viyT','eyeV','eyeM','occ','res','wallSz','sc','wallX','L','viyR','eyeR','bolt','dawn','viyK','eyeK','eyeOpen','hasWall','occOn','flameK','eyeTint','wallK'].forEach(n=>U[n]=gl.getUniformLocation(pr,n));
+ const U={};['wall','occ','spr','res','wallSz','sc','wallX','L','viyR','viyT','vA','bolt','dawn','viyK','hasWall','occOn','sprOn','flameK','wallK','blk'].forEach(n=>U[n]=gl.getUniformLocation(pr,n));
  const T={};
- ['wall','viyT','eyeV','eyeM','occ'].forEach((n,i)=>{const t=gl.createTexture();gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,t);
+ ['wall','occ','spr','viyT'].forEach((n,i)=>{const t=gl.createTexture();gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,t);
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
-  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([0,0,0,255]));gl.uniform1i(U[n],i);T[n]=[t,i]});
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([0,0,0,0]));gl.uniform1i(U[n],i);T[n]=[t,i]});
  const up=(n,src)=>{const[t,i]=T[n];gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,t);try{gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,src)}catch(e){console.warn('tex',n,e)}};
  return{
   up,
@@ -478,15 +526,14 @@ void main(){
   wallSize(w,h){gl.uniform2f(U.wallSz,w,h)},
   draw(o){
    gl.uniform1f(U.hasWall,o.hasWall);gl.uniform4fv(U.wallX,o.wallX);gl.uniform4fv(U.L,o.L);gl.uniform1f(U.bolt,o.bolt);gl.uniform1f(U.dawn,o.dawn);
-   gl.uniform1f(U.viyK,o.viyK);gl.uniform4fv(U.viyR,o.viyR);gl.uniform1f(U.eyeK,o.eyeK);gl.uniform1f(U.eyeOpen,o.eyeOpen);gl.uniform4fv(U.eyeR,o.eyeR);
-   gl.uniform3fv(U.eyeTint,o.eyeTint);gl.uniform1f(U.occOn,o.occOn);gl.uniform1f(U.flameK,o.flameK);gl.uniform1f(U.wallK,o.wallK);
+   gl.uniform1f(U.viyK,o.viyK);gl.uniform4fv(U.viyR,o.viyR);gl.uniform4fv(U.vA,o.vA);
+   gl.uniform1f(U.occOn,o.occOn);gl.uniform1f(U.sprOn,o.sprOn);gl.uniform1f(U.flameK,o.flameK);gl.uniform1f(U.wallK,o.wallK);gl.uniform1f(U.blk,o.blk);
    gl.drawArrays(gl.TRIANGLES,0,3)}
  };
 })();
 
 /* the walls: three nights, words scratched into the paint before uploading (lit like the rest) */
 const WALL={n1:{src:'i/n1.webp'},n2:{src:'i/n2.webp'},n3:{src:'i/n3.webp'}};
-const VIY={u:.655,v:.15,w:.215};
 let wall=null;
 async function loadWall(id){
  const w=WALL[id];if(w.cv)return w;if(w.p)return w.p;
@@ -512,6 +559,12 @@ function wallX(){
  wallFit=[ox,oy,dw,dh];
  return[1/dw,1/dh,-ox/dw,-oy/dh];
 }
+/* ================= Viy: where he stands and where the camera is =================
+   the shader draws him inside a rect; the same camera maths here finds his face for the finale */
+const VY={K:0,br:0};
+const VIY={u:.655,v:.15,w:.215};
+loadImg('i/viy.webp').then(i=>{if(i&&G)G.up('viyT',i)});
+let blk=0;
 function viyRect(){const[ox,oy,dw,dh]=wallFit,w=VIY.w*dw;return[ox+VIY.u*dw,oy+VIY.v*dh,w,w*610/560]}
 function viyFace(){const r=viyRect();return[r[0]+r[2]*.5,r[1]+r[3]*.42]}
 
@@ -520,82 +573,96 @@ function viyFace(){const r=viyRect();return[r[0]+r[2]*.5,r[1]+r[3]*.42]}
 const occC=document.createElement('canvas'),occX=occC.getContext('2d');
 const SHD=[],sil={};let occWas=false;const vsh={k:0,x:.6,big:false};
 function tinted(img,col){const c=document.createElement('canvas');c.width=img.naturalWidth;c.height=img.naturalHeight;const x=c.getContext('2d');x.drawImage(img,0,0);x.globalCompositeOperation='source-in';x.fillStyle=col;x.fillRect(0,0,c.width,c.height);return c}
-(async()=>{const im=await Promise.all(['i/crow.png','i/demon1.webp','i/demon2.webp','i/demon3.webp','i/viyshadow.webp'].map(loadImg));
- if(im[0])sil.crow=tinted(im[0],'#f00');sil.imps=im.slice(1,4).filter(Boolean).map(i=>tinted(i,'#f00'));if(im[4])sil.viy=tinted(im[4],'#0f0')})();
-// a bird (or worse) crossing the light: the closer it is to the candle, the bigger its shadow
-function shadowWing(o={}){
- if(!sil.crow)return;const near=o.near??Math.random()<.4,s=near?rnd(2.4,3.4):rnd(1.2,1.9),dur=(near?rnd(800,1150):rnd(1300,2000))*(RM?1.5:1);
- const ltr=Math.random()<.5,y0=y+rnd(-.45,.25)*H,y1=y+rnd(-.35,.35)*H,x0=ltr?-260:W+260,x1=ltr?W+260:-260;
- SHD.push({t0:performance.now(),dur,draw(c,k,now){const e=k,mx=x0+(x1-x0)*e,my=y0+(y1-y0)*e-Math.sin(e*Math.PI)*60;
-  const f=Math.cos(now/1000*Math.PI*2*(near?6.5:5)),img=o.img||sil.crow,w=img.width*s,h=img.height*s;
-  c.save();c.translate(mx,my);c.rotate((y1-y0)/W*.6);c.scale(ltr?1:-1,f>0?.35+.65*f:-.25+.55*f);c.drawImage(img,-w/2,-h/2,w,h);c.restore()}});
- A.wingsPass(to3(x0,y0),to3(x1,y1),dur/1000,near?.7:.4);
- const tp=clamp((x-x0)/(x1-x0),.1,.9);
- setTimeout(()=>{leanImp+=(ltr?1:-1)*(near?1.7:.8);gutter(near?.5:.25,600)},tp*dur);
-}
-function shadowImp(){if(!sil.imps||!sil.imps.length)return;shadowWing({img:pick(sil.imps),near:Math.random()<.5})}
-// her hands: long fingers reaching for the light from below, opening and closing; they follow the candle
-function hand(c,curl){
- c.fillStyle=c.strokeStyle='#f00';c.lineCap=c.lineJoin='round';
- c.beginPath();c.moveTo(-20,-8);c.quadraticCurveTo(-27,-40,-22,-66);c.lineTo(24,-62);c.quadraticCurveTo(27,-34,18,-6);c.closePath();c.fill();
- c.lineWidth=15;c.beginPath();c.moveTo(0,-14);c.lineTo(6,190);c.stroke();
- [[-18,-60,-.3,1.35,6.5],[-6,-66,-.1,1.55,6.5],[6,-66,.07,1.6,6.5],[17,-62,.24,1.4,6],[22,-24,1.0,.95,8]].forEach(([bx,by,a0,l,lw],i)=>{
-  c.lineWidth=lw;let px=bx,py=by,a=a0-Math.PI/2;c.beginPath();c.moveTo(px,py);
-  [30,25,20].forEach((seg,j)=>{a+=curl*(.28+j*.24)*(i===4?-.7:1);const sl=seg*l*(1-curl*.22*j);px+=Math.cos(a)*sl;py+=Math.sin(a)*sl;c.lineTo(px,py)});c.stroke()});
-}
-function shadowHands(dur=3200,fast=false){
- const t0=performance.now(),s=rnd(2.5,3.1);
- SHD.push({t0,dur,draw(c,k,now){
-  const e=fast?Math.sin(Math.PI*Math.min(1,k*1.15)):Math.pow(Math.sin(Math.PI*k),.8);
-  [[-1,0],[1,.6]].forEach(([sd,ph])=>{
-   const bx=x+sd*(W*.36-e*W*.29),by=y+H*.78-e*H*(.46+.04*Math.sin(now/600+ph));
-   c.save();c.translate(bx,by);c.rotate(sd*(.5-e*.42)+Math.sin(now/900+ph)*.05);c.scale(s*sd,s);
-   hand(c,.25+.3*Math.sin(now/650+ph*3));c.restore()})}});
+const IM={};
+(async()=>{const n=['demon1','demon2','demon3','roach','viyshadow'],im=await Promise.all(n.map(k=>loadImg('i/'+k+'.webp')));
+ n.forEach((k,i)=>{if(!im[i])return;IM[k]=im[i];if(k.startsWith('demon'))sil[k]=tinted(im[i],'#f00')});if(im[4])sil.viy=tinted(im[4],'#0f0')})();
+// someone passes close to you in the dark: nothing to see, only the flame bending after it
+function presence(dur=4200,o={}){
+ const sd=(o.ltr??Math.random()<.5)?-1:1;
+ setTimeout(()=>{leanImp+=(o.loom?.4:-sd)*(o.near?1.8:1.1);gutter(o.near?.6:.35,800)},dur*(o.loom?.35:.5));
 }
 function drawOcc(now){
- if(!SHD.length&&vsh.k<=0){if(occWas){occX.setTransform(1,0,0,1,0,0);occX.clearRect(0,0,occC.width,occC.height);G&&G.up('occ',occC);occWas=false}return 0}
+ if(!SHD.length&&!fly.length&&vsh.k<=0){if(occWas){occX.setTransform(1,0,0,1,0,0);occX.clearRect(0,0,occC.width,occC.height);G&&G.up('occ',occC);occWas=false}return 0}
  occX.setTransform(1,0,0,1,0,0);occX.clearRect(0,0,occC.width,occC.height);occX.globalCompositeOperation='lighter';occX.setTransform(OS,0,0,OS,0,0);
  for(let i=SHD.length-1;i>=0;i--){const s=SHD[i],k=(now-s.t0)/s.dur;if(k>=1){SHD.splice(i,1);continue}s.draw(occX,clamp(k),now)}
+ // a devil flying between the candle and the wall throws a big shadow, bigger the closer it is to the flame
+ for(const f of fly){if(f.cx==null||!sil[f.n])continue;const m=f.near?1.85:1.45,img=sil[f.n],w=f.w*m,h=w*img.height/img.width;
+  occX.save();occX.globalAlpha=.75;occX.translate(x+(f.cx-x)*m,y+(f.cy-y)*m);occX.rotate(f.cr*.01745);occX.scale(f.fl,1);occX.drawImage(img,-w/2,-h/2,w,h);occX.restore()}
  if(vsh.k>0&&sil.viy){const img=sil.viy,h=H*(vsh.big?1.2:.95),w=h*img.width/img.height;occX.save();occX.globalAlpha=vsh.k;occX.translate(W*vsh.x,H*1.08);occX.transform(1,0,-.13,1,0,0);occX.drawImage(img,-w/2,-h,w,h);occX.restore()}
  G&&G.up('occ',occC);occWas=true;return 1;
 }
 
-/* ================= the eye: one real eye, background removed, lit only by your candle =================
-   it waits in the half-dark at the edge of the light, blinks; bring the light to it and it shuts */
-const eyeVid=document.createElement('video');eyeVid.muted=true;eyeVid.loop=true;eyeVid.playsInline=true;eyeVid.preload='auto';
-eyeVid.setAttribute('muted','');eyeVid.setAttribute('playsinline','');eyeVid.src=eyeVid.canPlayType('video/mp4; codecs="avc1.42E01E"')?'i/eye.mp4':'i/eye.webm';
-loadImg('i/eyemask.png').then(i=>{if(i&&G)G.up('eyeM',i)});
-loadImg('i/viy.webp').then(i=>{if(i&&G)G.up('viyT',i)});
-const EYE={on:false,k:0,open:1,x:0,y:0,w:0,h:0,tint:[1,.93,.86]};
-function eyeSpawn(o={}){
- if(EYE.on||!G||!wall)return false;
- const w=o.w||rnd(92,128),h=w*166/256;let ex,ey,n=0,ok=false;
- do{const a=o.a??rnd(0,6.283),dd=R0*(EYEDBG?.45:o.dist||rnd(1.02,1.22));ex=x+Math.cos(a)*dd;ey=y+Math.sin(a)*dd*.85;n++;ok=ex>w&&ex<W-w&&ey>h*1.6&&ey<H*.74}while(!ok&&n<40);
- if(!ok)return false;
- const now=performance.now();
- Object.assign(EYE,{on:true,x:ex,y:ey,w,h,k:0,kMax:o.k||rnd(.8,1),open:1,t0:now,life:TEYES?20000:o.life||rnd(3400,6200),tint:o.tint||[1,.93,.86],closing:0,fast:false,nextBlink:now+rnd(1100,2400)});
- try{eyeVid.currentTime=rnd(0,8)}catch(e){}eyeVid.playbackRate=o.rate||1;eyeVid.play().catch(()=>{});
- if(Math.random()<.45)A.play('breath',{vol:.16,offset:rnd(0,6),dur:2,fadeIn:.6,pos:to3(ex,ey),wet:.4});
- return true;
+/* ================= what lives in the dark (the v5 creatures, now lit by the candle like the wall) =================
+   devils fly through the church; imps crouch in the corners and roaches sit on the walls -
+   you see them only when your light finds them, and then they run off the screen */
+const spC=document.createElement('canvas'),spX=spC.getContext('2d'),SS=.4;let spWas=false;
+const blurC=new Map();function blurred(img,b){const k=img.src+b;if(blurC.has(k))return blurC.get(k);const p=Math.ceil(b*3),c=document.createElement('canvas');c.width=img.naturalWidth+p*2;c.height=img.naturalHeight+p*2;const x=c.getContext('2d');x.filter=`blur(${b}px)`;x.drawImage(img,p,p);const r={c,p};blurC.set(k,r);return r}
+const fly=[],crit=[];
+function devil(o={}){
+ const n='demon'+(1+Math.floor(Math.random()*3));if(!IM[n])return;
+ const near=o.near??Math.random()<.35,w=near?rnd(210,290):rnd(80,150),dur=o.dur||(near?rnd(900,1300):rnd(1600,2500))*(RM?1.6:1);
+ const ltr=Math.random()<.5,cy=y+rnd(-150,150),y0=cy+rnd(-.35,.35)*H,y1=cy+rnd(-.35,.35)*H,x0=ltr?-w-40:W+w+40,x1=ltr?W+w+40:-w-40;
+ fly.push({n,img:IM[n],w,near,t0:performance.now(),dur,x0,y0,xm:(x0+x1)/2,ym:cy+rnd(-60,60),x1,y1,r0:rnd(-15,15),rm:rnd(-25,25),r1:rnd(-15,15),fl:ltr?1:-1,blur:near?2.5:.4});
+ A.wingsPass(to3(x0,y0),to3(x1,y1),dur/1000,near?.7:.38);
+ const f=clamp((x-x0)/(x1-x0),.1,.9);
+ setTimeout(()=>{leanImp+=(ltr?1:-1)*(near?1.6:.8);gutter(near?.5:.28,600)},f*dur);
 }
-function eyeStep(now,dt,R){
- if(!EYE.on)return;
- const d=Math.hypot(EYE.x-x,EYE.y-y);
- if(!EYEDBG&&!EYE.closing&&(d<R*.62||state!=='lit'||finale||now-EYE.t0>EYE.life)){EYE.closing=now;EYE.fast=d<R*.62;EYE.k0=EYE.k;
-  if(EYE.fast&&Math.random()<.6)A.noise(.05,{type:'highpass',f:2600,vol:.05,att:.004,pos:to3(EYE.x,EYE.y),wet:.3})}
- if(EYE.closing){const k=(now-EYE.closing)/(EYE.fast?130:950);
-  if(EYE.fast)EYE.open=Math.max(0,1-k);else EYE.k=EYE.k0*Math.max(0,1-k);
-  if(k>=1){EYE.on=false;EYE.k=0;eyeVid.pause()}}
- else{EYE.k=Math.min(EYE.kMax,EYE.k+dt*.8);
-  if(now>EYE.nextBlink){const b=(now-EYE.nextBlink)/230;EYE.open=b<1?Math.abs(Math.cos(b*Math.PI)):1;if(b>=1)EYE.nextBlink=now+rnd(1600,4200)}}
- if(EYE.on&&eyeVid.readyState>=2)G.up('eyeV',eyeVid);
+function farFromLight(fx,fy,k){let px,py,n=0;do{[px,py]=[fx(),fy()];n++}while(Math.hypot(px-x,py-y)<R0*k&&n<25);return[px,py]}
+function spawnImp(){if(!IM.demon1)return;
+ const w=rnd(90,140),[px,py]=farFromLight(()=>Math.random()<.5?rnd(.03,.17)*W:rnd(.83,.97)*W,()=>rnd(.2,.9)*H,1.6),n='demon'+(1+Math.floor(Math.random()*3));
+ crit.push({img:IM[n],kind:'imp',x:px,y:py,w,rot:rnd(-25,25),fl:px<W/2?1:-1,ph:rnd(0,6),flee:0});
+}
+function spawnRoach(){if(!IM.roach)return;
+ const w=rnd(38,56),[px,py]=farFromLight(()=>rnd(.05,.95)*W,()=>rnd(.08,.9)*H,1.2);
+ crit.push({img:IM.roach,kind:'roach',x:px,y:py,w,a:rnd(0,6.28),v:rnd(8,18),turn:0,flee:0,freeze:0,sp:0,ph:rnd(0,6)});
+}
+function populate(){crit.length=0;const n={n1:[0,5],n2:[2,4],n3:[3,3]}[cur]||[0,0];for(let i=0;i<n[0];i++)spawnImp();for(let i=0;i<n[1];i++)spawnRoach()}
+function respawn(kind,ms){setTimeout(()=>{if(state==='lit'&&cur!=='pro'&&!finale&&!(kind==='imp'&&cur==='n1'))kind==='imp'?spawnImp():spawnRoach()},ms)}
+let spN=0;
+function spDraw(img,cx,cy,w,h,rot,sx,sy,blur){
+ if(dawn<.01&&Math.hypot(cx-x,cy-y)>R0*1.7+w)return;spN++;
+ spX.save();spX.translate(cx,cy);spX.rotate(rot);spX.scale(sx,sy);
+ if(blur>.6){const b=blurred(img,Math.round(blur*img.naturalWidth/w*2)/2),k=w/img.naturalWidth;spX.drawImage(b.c,-w/2-b.p*k,-h/2-b.p*k,b.c.width*k,b.c.height*k)}else spX.drawImage(img,-w/2,-h/2,w,h);
+ spX.restore()}
+function sprites(now,dt,R){
+ if(!fly.length&&!crit.length){if(spWas){spX.setTransform(1,0,0,1,0,0);spX.clearRect(0,0,spC.width,spC.height);G&&G.up('spr',spC);spWas=false}return 0}
+ if(spWas){spX.setTransform(1,0,0,1,0,0);spX.clearRect(0,0,spC.width,spC.height)}spX.setTransform(SS,0,0,SS,0,0);spN=0;
+ for(let i=fly.length-1;i>=0;i--){const f=fly[i],k=(now-f.t0)/f.dur;if(k>=1){fly.splice(i,1);continue}
+  const e=k+(.5-.5*Math.cos(Math.PI*k)-k)*.6,a=e<.5?e*2:(e-.5)*2;
+  if(e<.5){f.cx=f.x0+(f.xm-f.x0)*a;f.cy=f.y0+(f.ym-f.y0)*a;f.cr=f.r0+(f.rm-f.r0)*a}else{f.cx=f.xm+(f.x1-f.xm)*a;f.cy=f.ym+(f.y1-f.ym)*a;f.cr=f.rm+(f.r1-f.rm)*a}
+  spDraw(f.img,f.cx,f.cy,f.w,f.w*f.img.height/f.img.width,f.cr*.01745,f.fl,1,f.blur)}
+ for(let i=crit.length-1;i>=0;i--){const c=crit[i],dx=c.x-x,dy=c.y-y,d=Math.hypot(dx,dy)||1;
+  if(c.kind==='imp'){
+   if(!c.flee&&R>40&&d<R*.95){c.flee=1;c.vx=dx/d*rnd(1100,1500);c.vy=dy/d*rnd(700,1000)-150;const P=to3(c.x,c.y);
+    A.play('whoosh',{vol:.5,rate:rnd(.8,1.05),pos:P,move:[[...to3(c.x+c.vx*.4,c.y+c.vy*.4),.4]],wet:.3});A.skitter(c.x,c.y);
+    if(Math.random()<.5)A.play('breath',{vol:.22,rate:1.4,offset:rnd(0,6),dur:.5,pos:P,wet:.2})}
+   if(c.flee){c.x+=c.vx*dt;c.y+=c.vy*dt;c.fl=c.vx>0?1:-1;
+    if(c.x<-200||c.x>W+200||c.y<-200||c.y>H+200){crit.splice(i,1);respawn('imp',rnd(6000,14000));continue}}
+   const s=1+Math.sin(now/600+c.ph)*.025,h=c.w*c.img.height/c.img.width;
+   spDraw(c.img,c.x,c.y,c.w,h,c.rot*.01745,c.fl*s,s,c.flee?1.4:.8);
+  }else if(c.kind==='stuck'){spDraw(c.img,c.x,c.y,c.w,c.w*c.img.height/c.img.width,c.rot*.01745,c.fl,1,0)
+  }else{
+   if(R>40&&d<R*.8){if(!c.flee){c.freeze=.3;A.skitter(c.x,c.y)}c.flee=1.5}
+   if(c.freeze>0)c.freeze-=dt;
+   else{
+    if(c.flee>0){c.flee-=dt;const fa=Math.atan2(dy,dx);c.a+=Math.atan2(Math.sin(fa-c.a),Math.cos(fa-c.a))*Math.min(1,dt*8);c.sp=210}
+    else{c.turn+=(Math.random()-.5)*dt*6;c.turn*=.96;c.a+=c.turn*dt;c.sp=Math.sin(now/400+c.ph)>.3?c.v:0}
+    c.x+=Math.cos(c.a)*c.sp*dt;c.y+=Math.sin(c.a)*c.sp*dt;
+    if(c.x<-60||c.x>W+60||c.y<-60||c.y>H+60){if(c.flee>0){crit.splice(i,1);respawn('roach',rnd(4000,9000));continue}c.a+=Math.PI}
+   }
+   spDraw(c.img,c.x,c.y,c.w,c.w*c.img.height/c.img.width,c.a,1,1,0);
+  }
+ }
+ // nothing within reach of the light: nothing to upload
+ if(spN){G&&G.up('spr',spC);spWas=true;return 1}
+ if(spWas){G&&G.up('spr',spC);spWas=false}return 0;
 }
 
 /* ================= candle, light, camera ================= */
 const to3=(px,py)=>[(px/W-.5)*9,(.5-py/H)*3,-1.8];
-function resize(){W=innerWidth;H=innerHeight;R0=Math.min(250,Math.max(175,Math.hypot(W,H)*.155));occC.width=Math.ceil(W*OS);occC.height=Math.ceil(H*OS);if(G)G.size()}
+function resize(){W=innerWidth;H=innerHeight;R0=Math.min(250,Math.max(175,Math.hypot(W,H)*.155));occC.width=Math.ceil(W*OS);occC.height=Math.ceil(H*OS);spC.width=Math.ceil(W*SS);spC.height=Math.ceil(H*SS);if(G)G.size()}
 addEventListener('resize',resize);
-let wallK=1,lightK=0,flameK=0,smoke=0,spark=0,gut=0,gutT=0,gutDur=1,bolt=0,dawn=0,viyK=0,T=0;
+let wallK=1,lightK=0,flameK=0,smoke=0,spark=0,gut=0,gutT=0,gutDur=1,bolt=0,dawn=0,T=0;
 function gutter(depth=.55,dur=1000){if(RM)depth*=.5;gut=depth;gutDur=dur/1000;gutT=gutDur;A.gust(.3+depth*.35,dur+300);setTimeout(()=>{smoke=Math.max(smoke,depth*.7)},dur*.5)}
 const cam={x:0,y:0,r:0,vx:0,vy:0,vr:0};
 function hit(p=1){if(RM)p*=.3;const a=rnd(-.6,.6);cam.vx+=Math.sin(a)*p*220;cam.vy+=p*rnd(180,260);cam.vr+=rnd(-1,1)*p*7}
@@ -614,30 +681,30 @@ async function lightning({shadow=false,big=false,delay=rnd(.4,1.6)}={}){
 }
 
 /* ================= someone else is here: small things, never a full look ================= */
-let nextLurk=1e12;const TEYES=/eyes/.test(location.hash),EYEDBG=/eyedbg/.test(location.hash);
-function scheduleLurk(now,first){nextLurk=now+(TEYES&&first?2500:first?rnd(7000,12000):({n1:rnd(16000,26000),n2:rnd(10000,17000),n3:rnd(7000,12000)}[cur]||1e12))}
+let nextLurk=1e12;const HOLD=/hold/.test(location.hash);
+function scheduleLurk(now,first){nextLurk=now+(first?rnd(7000,12000):({n1:rnd(15000,24000),n2:rnd(10000,16000),n3:rnd(7000,12000)}[cur]||1e12))}
 function lurk(){
- const r=TEYES?0:Math.random();
+ const r=Math.random();
  if(cur==='n1'){
-  if(r<.3){if(!eyeSpawn())A.stepsBehind()}
-  else if(r<.5)A.play('floor',{vol:.45,rate:rnd(.8,.95),pos:[rnd(-5,5),-.6,rnd(-6,-2)],wet:.6});
-  else if(r<.7)A.knockBehind();
-  else if(r<.85)A.breathEar(.3);
-  else A.stepsBehind();
+  if(r<.25)A.stepsBehind();
+  else if(r<.45)A.play('floor',{vol:.45,rate:rnd(.8,.95),pos:[rnd(-5,5),-.6,rnd(-6,-2)],wet:.6});
+  else if(r<.62)A.knockBehind();
+  else if(r<.78)A.breathEar(.3);
+  else{presence(rnd(4200,5200));A.play('floor',{vol:.5,rate:.8,pos:[rnd(-3,3),-.6,-1.6],wet:.4})}
  }else if(cur==='n2'){
-  if(r<.38){if(!eyeSpawn())A.knockBehind()}
-  else if(r<.5)shadowHands(rnd(2600,3400));
-  else if(r<.62)shadowWing({near:false});
-  else if(r<.75)A.knockBehind();
-  else if(r<.88)A.breathEar();
-  else A.play('scratch',{vol:.4,offset:rnd(0,2),dur:2.4,lp:5000,pos:[rnd(-6,6),1.5,-3],wet:.6});
+  if(r<.22){presence(rnd(3600,4600));A.breathEar(.35)}
+  else if(r<.42)devil({near:false});
+  else if(r<.58)A.knockBehind();
+  else if(r<.74)A.breathEar();
+  else if(r<.86)A.play('scratch',{vol:.4,offset:rnd(0,2),dur:2.4,lp:5000,pos:[rnd(-6,6),1.5,-3],wet:.6});
+  else A.stepsBehind();
  }else{
-  if(r<.45){if(!eyeSpawn({k:1}))A.whisperEar()}
-  else if(r<.55)shadowHands(rnd(2400,3000));
-  else if(r<.67)shadowWing();
-  else if(r<.8)A.whisperEar();
-  else if(r<.9)A.stepsBehind();
-  else A.knockBehind();
+  if(r<.2)devil();
+  else if(r<.36){presence(rnd(3000,3800),{near:Math.random()<.4});A.whisperEar(.4)}
+  else if(r<.54)A.whisperEar();
+  else if(r<.68)A.stepsBehind();
+  else if(r<.82)A.knockBehind();
+  else A.breathEar(.5);
  }
 }
 
@@ -655,48 +722,61 @@ const nightEl=$('#night');
 async function nightCard(t,ms=2800){nightEl.firstElementChild.textContent=t;nightEl.classList.add('on');await sleep(ms);nightEl.classList.remove('on');await sleep(900)}
 
 const BEATS=[
- {t:'Церковь деревянная, почерневшая, убранная зеленым мохом, с тремя конусообразными куполами, уныло стояла почти на краю села.'},
- {t:'Философ остался один.',ev:'alone'},
- {night:'n1',title:'Ночь первая'},
- {t:'Посредине стоял черный гроб. Свечи теплились пред темными образами.'},
- {t:'Отдаленные углы притвора были закутаны мраком.'},
- {t:'Но тишина была мертвая. Гроб стоял неподвижно.'},
- {t:'Чуть только слышался легкий треск какой-нибудь отдаленной свечки или слабый, слегка хлопнувший звук восковой капли, падавшей на пол.',ev:'drop'},
- {t:'«Ну, если подымется?..»'},
- {t:'Она приподняла голову…',ev:'rise'},
- {t:'Она встала… идет по церкви с закрытыми глазами, беспрестанно расправляя руки, как бы желая поймать кого-нибудь.',ev:'walk'},
- {t:'Она идет прямо к нему. В страхе очертил он около себя круг.',ev:'circle'},
- {t:'Она стала почти на самой черте; но видно было, что не имела сил переступить ее…'},
- {t:'Наконец гроб вдруг сорвался с своего места и со свистом начал летать по всей церкви…',ev:'coffin'},
- {t:'Но в то время послышался отдаленный крик петуха.',ev:'rooster'},
- {night:'n2',title:'Ночь вторая'},
- {t:'Хому опять таким же самым образом отвели в церковь; опять оставили его одного и заперли за ним дверь.',ev:'locked'},
- {t:'Как только он остался один, робость начала внедряться снова в его грудь.'},
- {t:'Труп уже стоял перед ним на самой черте и вперил на него мертвые, позеленевшие глаза.',ev:'close'},
- {t:'…труп не там ловил его, где стоял он, и, как видно, не мог видеть его.',ev:'miss'},
- {t:'Ветер пошел по церкви от слов, и послышался шум, как бы от множества летящих крыл.',ev:'wings'},
- {t:'Он слышал, как бились крыльями в стекла церковных окон и в железные рамы, как царапали с визгом когтями по железу…',ev:'windows'},
- {t:'…и как несметная сила громила в двери и хотела вломиться.',ev:'bang'},
- {t:'Наконец вдруг что-то засвистало вдали: это был отдаленный крик петуха.',ev:'rooster'},
- {night:'n3',title:'Ночь третья'},
- {t:'Ночь была адская. Волки выли вдали целою стаей.',ev:'wolves'},
- {t:'Тишина была страшная; свечи трепетали и обливали светом всю церковь.'},
- {t:'Вдруг… среди тишины… с треском лопнула железная крышка гроба и поднялся мертвец.',ev:'crack'},
- {t:'Двери сорвались с петлей, и несметная сила чудовищ влетела в божью церковь.',ev:'swarm'},
- {t:'Все летало и носилось, ища повсюду философа.',ev:'search'},
- {t:'— Приведите Вия! ступайте за Вием! — раздались слова мертвеца.',ev:'call'},
- {t:'И вдруг настала тишина в церкви; послышалось вдали волчье завыванье, и скоро раздались тяжелые шаги…',ev:'heavy'},
- {t:'Длинные веки опущены были до самой земли.',ev:'reveal'},
- {t:'— Подымите мне веки: не вижу! — сказал подземным голосом Вий…',ev:'lids'},
- {t:'«Не гляди!» — шепнул какой-то внутренний голос философу.',ev:'finale'}
+ {t:'Церковь деревянная, почерневшая, убранная зеленым мохом, с тремя конусообразными куполами, уныло стояла почти на краю села.',en:'The church — wooden, blackened, overgrown with green moss, with three cone-shaped domes — stood gloomily almost at the edge of the village.'},
+ {t:'Философ остался один.',en:'The philosopher was left alone.',ev:'alone'},
+ {night:'n1',title:'Ночь первая',en:'The first night'},
+ {t:'Посредине стоял черный гроб. Свечи теплились пред темными образами.',en:'In the middle stood a black coffin. Candles glimmered before the dark icons.'},
+ {t:'Отдаленные углы притвора были закутаны мраком.',en:'The far corners of the porch were wrapped in darkness.'},
+ {t:'Он подошел к клиросу, развернул книгу и, чтобы более ободрить себя, начал читать самым громким голосом.',en:'He went up to the choir, opened the book and, to keep up his courage, began to read as loudly as he could.'},
+ {t:'Голос его поразил церковные деревянные стены, давно молчаливые и оглохлые.',en:'His voice struck the wooden walls of the church, long silent and gone deaf.',ev:'dry'},
+ {t:'Одиноко, без эха, сыпался он густым басом в совершенно мертвой тишине и казался несколько диким даже самому чтецу.',en:'Alone, without an echo, it poured out in a deep bass into the dead silence and seemed a little wild even to the reader himself.'},
+ {t:'Гроб стоял неподвижно.',en:'The coffin stood motionless.'},
+ {t:'Чуть только слышался легкий треск какой-нибудь отдаленной свечки или слабый, слегка хлопнувший звук восковой капли, падавшей на пол.',en:'All that could be heard was the faint crackle of some distant candle, or the soft little slap of a drop of wax falling to the floor.',ev:'drop'},
+ {t:'«Ну, если подымется?..»',en:'“And what if she rises?..”'},
+ {t:'Она приподняла голову…',en:'She raised her head…',ev:'rise'},
+ {t:'Она встала… идет по церкви с закрытыми глазами, беспрестанно расправляя руки, как бы желая поймать кого-нибудь.',en:'She stood up… and walks through the church with her eyes shut, spreading her arms again and again, as if trying to catch someone.',ev:'walk'},
+ {t:'Она идет прямо к нему. В страхе очертил он около себя круг.',en:'She is coming straight at him. In terror he drew a circle around himself.',ev:'circle'},
+ {t:'Она стала почти на самой черте; но видно было, что не имела сил переступить ее…',en:'She stopped almost on the line, but it was plain she had no power to cross it…'},
+ {t:'Наконец гроб вдруг сорвался с своего места и со свистом начал летать по всей церкви…',en:'At last the coffin tore itself from its place and, whistling, began to fly all over the church…',ev:'coffin'},
+ {t:'Но в то время послышался отдаленный крик петуха.',en:'But just then a distant cock-crow was heard.',ev:'rooster'},
+ {night:'n2',title:'Ночь вторая',en:'The second night'},
+ {t:'Хому опять таким же самым образом отвели в церковь; опять оставили его одного и заперли за ним дверь.',en:'Khoma was taken to the church again in the same way; again they left him alone and locked the door behind him.',ev:'locked'},
+ {t:'Как только он остался один, робость начала внедряться снова в его грудь.',en:'As soon as he was alone, fear began to creep into his chest again.'},
+ {t:'Труп уже стоял перед ним на самой черте и вперил на него мертвые, позеленевшие глаза.',en:'The corpse was already standing before him on the very line, fixing its dead, greenish eyes on him.',ev:'close'},
+ {t:'Бурсак содрогнулся, и холод чувствительно пробежал по всем его жилам.',en:'The seminarist shuddered, and a chill ran through every vein in his body.',ev:'chill'},
+ {t:'…труп не там ловил его, где стоял он, и, как видно, не мог видеть его.',en:'…the corpse was groping for him where he was not, and plainly could not see him.',ev:'miss'},
+ {t:'Ветер пошел по церкви от слов, и послышался шум, как бы от множества летящих крыл.',en:'A wind swept through the church at the words, and there came a noise as of a multitude of wings.',ev:'wings'},
+ {t:'Он слышал, как бились крыльями в стекла церковных окон и в железные рамы, как царапали с визгом когтями по железу…',en:'He heard wings beating against the church windows and the iron frames, and claws scraping and screeching on the iron…',ev:'windows'},
+ {t:'…и как несметная сила громила в двери и хотела вломиться.',en:'…and a countless horde battering at the doors, trying to break in.',ev:'bang'},
+ {t:'Наконец вдруг что-то засвистало вдали: это был отдаленный крик петуха.',en:'At last something whistled far away: it was a distant cock-crow.',ev:'rooster'},
+ {night:'n3',title:'Ночь третья',en:'The third night'},
+ {t:'Ночь была адская. Волки выли вдали целою стаей.',en:'The night was hellish. Far off, a whole pack of wolves was howling.',ev:'wolves'},
+ {t:'Тишина была страшная; свечи трепетали и обливали светом всю церковь.',en:'The silence was terrible; the candles trembled and flooded the whole church with light.'},
+ {t:'Вдруг… среди тишины… с треском лопнула железная крышка гроба и поднялся мертвец.',en:'Suddenly… in the midst of the silence… the iron lid of the coffin burst with a crack, and the dead woman rose.',ev:'crack'},
+ {t:'Двери сорвались с петлей, и несметная сила чудовищ влетела в божью церковь.',en:'The doors tore from their hinges, and a countless host of monsters flew into the church of God.',ev:'swarm'},
+ {t:'Все летало и носилось, ища повсюду философа.',en:'Everything flew and rushed about, searching everywhere for the philosopher.',ev:'search'},
+ {t:'— Приведите Вия! ступайте за Вием! — раздались слова мертвеца.',en:'“Bring Viy! Go and fetch Viy!” rang out the words of the dead woman.',ev:'call'},
+ {t:'И вдруг настала тишина в церкви; послышалось вдали волчье завыванье, и скоро раздались тяжелые шаги…',en:'And suddenly the church fell silent; a wolf howled far away, and soon heavy footsteps sounded…',ev:'heavy'},
+ {t:'Длинные веки опущены были до самой земли.',en:'His long eyelids hung down to the very ground.',ev:'reveal'},
+ {t:'— Подымите мне веки: не вижу! — сказал подземным голосом Вий…',en:'“Lift up my eyelids: I cannot see!” said Viy in a voice from under the earth…',ev:'lids'},
+ {t:'«Не гляди!» — шепнул какой-то внутренний голос философу.',en:'“Don’t look!” some inner voice whispered to the philosopher.',ev:'finale'}
 ];
+const ENDT={
+ there:['— Вот он! — закричал Вий и уставил на него железный палец.','“There he is!” cried Viy, and pointed his iron finger at him.'],
+ fell:['Бездыханный грянулся он на землю, и тут же вылетел дух из него от страха.','He crashed to the ground without a breath, and his soul fled from him in terror.'],
+ cock2:['Раздался петуший крик. Это был уже второй крик; первый прослышали гномы.','A cock crowed. It was already the second crow; the gnomes had missed the first.'],
+ cock:['Раздался петуший крик.','A cock crowed.'],
+ stuck:['Испуганные духи бросились, кто как попало, в окна и двери, чтобы поскорее вылететь, но не тут-то было: так и остались они там, завязнувши в дверях и окнах.','The terrified spirits flung themselves at the windows and doors to get out as fast as they could, but it was too late: there they stayed, stuck fast in the doors and windows.'],
+ last:['Так и осталась навеки церковь с завязнувшими в дверях и окнах чудовищами, обросла лесом, корнями, бурьяном, диким терновником; и никто не найдет теперь к ней дороги.','And so the church stayed forever, with monsters stuck in its doors and windows; it grew over with forest, roots, weeds and wild blackthorn, and now no one will ever find the way to it.']
+};
+const ET=k=>ENDT[k][LANG==='en'?1:0];
 let bi=-1,gateAt=0,busy=0,pending=false,lastInput=0,shownAt=0;
 const readMs=t=>clamp(1500+t.length*40,1900,6500);
 async function run(ev){busy++;try{await EV[ev]()}catch(e){console.warn(ev,e)}finally{busy--}}
 async function showBeat(i){
  bi=i;const b=BEATS[i];if(!b)return;$('#cue').classList.remove('on');
- if(b.night){busy++;try{await nightChange(b.night,b.title)}finally{busy--}showBeat(i+1);return}
- say(b.t);shownAt=lastInput=performance.now();gateAt=shownAt+readMs(b.t)+600;pending=false;
+ if(b.night){busy++;try{await nightChange(b.night,LANG==='en'?b.en:b.title)}finally{busy--}showBeat(i+1);return}
+ const bt=LANG==='en'?b.en:b.t;say(bt);shownAt=lastInput=performance.now();gateAt=shownAt+readMs(bt)+600;pending=false;
  if(b.ev)run(b.ev);
 }
 function advance(){
@@ -736,7 +816,7 @@ async function nightChange(id,title){
  loadWall(id);
  if(cur!=='pro'){
   await blowOut(Math.random()<.5?1:-1);
-  cur='pro';EYE.on=false;SHD.length=0;
+  cur='pro';SHD.length=0;crit.length=0;fly.length=0;
   if(wolvesBed){A.stop(wolvesBed,2);wolvesBed=null}
   await sleep(1900);
  }
@@ -744,9 +824,9 @@ async function nightChange(id,title){
  say('');
  wallK=0;await Promise.all([nightCard(title),setWall(id)]);
  tween(3200,k=>{wallK=k},t=>t);
- cur=id;scheduleLurk(performance.now(),id!=='n1');
+ cur=id;populate();scheduleLurk(performance.now(),id!=='n1');
  nextBolt=id==='n3'?performance.now()+rnd(14000,22000):1e12;
- const b=BED[id];A.windTo(b.wind);A.rainTo(b.rain);A.droneTo(b.drone);
+ const b=BED[id];A.windTo(b.wind);A.rainTo(b.rain);
  if(flameK<.5)await relight();
  await sleep(1400);
 }
@@ -756,46 +836,48 @@ const around=(r,from,turns,dur,yy=0,steps=8)=>{const m=[];for(let i=1;i<=steps;i
 let moveAcc=0;
 const EV={
  alone:async()=>{await sleep(1200);A.play('door',{vol:.5,rate:.9,pos:[0,0,5],wet:.7,lp:2000});await sleep(900);A.play('creak',{vol:.25,rate:.7,pos:[-4,1,-3],wet:.7})},
- drop:async()=>{for(let i=0;i<3;i++){await sleep(rnd(700,1300));A.noise(.03,{type:'highpass',f:rnd(2500,4000),vol:.12,att:.002,pos:[rnd(-3,3),-1,rnd(-4,-1)],wet:.6})}},
- rise:async()=>{await sleep(500);A.play('creak',{vol:.85,rate:.75,pos:[0,-.6,-2.6],wet:.55});await sleep(700);A.play('sigh',{vol:.35,rate:.9,pos:[0,-.3,-2.4],wet:.5});A.droneTo(.06,2);gutter(.35,900);await sleep(1600)},
- // she walks with her arms out: her steps on the boards, her hands' shadows sweeping through your light
+ drop:async()=>{for(let i=0;i<3;i++){await sleep(rnd(900,1600));A.play('drop',{vol:.35,rate:rnd(.7,.95),lp:4000,pos:[rnd(-3,3),-1,rnd(-4,-1)],wet:.7})}},
+ // «без эха»: for a moment the church goes dead quiet, the wind stops
+ dry:async()=>{A.windTo(.008,.4);await sleep(5200);A.windTo(BED.n1.wind,2.5)},
+ chill:async()=>{const h=A.play('heart',{vol:0,offset:2,dur:6,pos:[0,-.3,.1],wet:0});if(h)A.set(h.g.gain,.7,.5);gutter(.3,900)},
+ rise:async()=>{await sleep(500);A.play('creak',{vol:.85,rate:.9,pos:[0,-.6,-2.6],wet:.55});await sleep(700);A.play('sigh',{vol:.35,rate:.9,pos:[0,-.3,-2.4],wet:.5});gutter(.35,900);await sleep(1600)},
+ // she walks with her arms out: her steps on the boards, the flame bends as she passes
  walk:async()=>{A.play('floor',{vol:.8,rate:.85,pos:[-4,-.6,-3],move:[[-2,-.6,-2.2,5.5]],wet:.5});
-  await sleep(1400);shadowHands(4200);await sleep(2600);A.play('floor',{vol:.8,rate:.8,pos:[-2,-.6,-2.2],move:[[.6,-.6,-1.8,5.5]],wet:.5});await sleep(1500)},
+  await sleep(1200);presence(5200,{ltr:true});await sleep(2800);A.play('floor',{vol:.8,rate:.8,pos:[-2,-.6,-2.2],move:[[.6,-.6,-1.8,5.5]],wet:.5});await sleep(1500)},
  circle:async()=>{
   // she searches for him; only a still hand keeps the circle
   const st=A.play('floor',{vol:.85,rate:.78,loop:true,pos:[0,-.6,-2.2],move:around(2.1,0,1,10),wet:.45});
   const br=A.play('breath',{vol:0,offset:1,dur:9,pos:[1.4,0,-1.2],move:[[-1.4,0,-1.2,8]],wet:.25});if(br)A.set(br.g.gain,.5,2);
   moveAcc=0;await sleep(900);const t0=performance.now();let found=false;
   while(performance.now()-t0<8500){await sleep(100);if(moveAcc>560){found=true;break}}
-  A.stop(st,found?.05:1.5);
-  if(found){A.stop(br,.05);A.play('shriek',{vol:.55,rate:.8,dur:1.2,pos:[.3,0,-.6],wet:.6});A.play('bang',{vol:.8,rate:.7,pos:[.3,0,-.6],wet:.5,dur:.7});
-   shadowHands(1300,true);gutter(.92,1500);hit(1.6);await sleep(1800)}
+  A.stop(st,found?.08:1.5);
+  if(found){A.stop(br,.08);A.play('shriek',{vol:.55,rate:.8,dur:1.2,pos:[.3,0,-.6],wet:.6});A.play('coffin',{vol:.55,pos:[.3,0,-.6],wet:.5,dur:1.2});
+   presence(1100,{near:true});gutter(.92,1500);hit(1.6);await sleep(1800)}
   else{if(br)A.set(br.g.gain,0,1.5);await sleep(1500)}
-  A.droneTo(.035,4);
+  
  },
- coffin:async()=>{for(let i=0;i<3;i++){const s=i%2?1:-1;A.noise(1.3,{f:280,fTo:1300,q:.7,vol:.55,att:.55,pos:[s*5,2,-2],move:[[-s*5,2,-3,1.3]],wet:.5});
+ coffin:async()=>{for(let i=0;i<3;i++){const s=i%2?1:-1;A.play('swoosh',{vol:.8,rate:rnd(.75,.9),pos:[s*5,2,-2],move:[[-s*5,2,-3,1.5]],wet:.5});
    setTimeout(()=>{leanImp+=-s*1.4;gutter(.45,700)},650);await sleep(1500)}
-  A.play('bang',{vol:1,rate:.55,lp:900,pos:[0,-.5,-2],wet:.75,dur:.9});A.play('knock1',{rate:.5,vol:.6,lp:600,pos:[0,-.5,-2]});hit(1.8);await sleep(900)},
- rooster:async()=>{A.play('rooster',{vol:.6,lp:2600,pos:[-7,1,-9],wet:.25});A.windTo(.04);A.rainTo(0);A.droneTo(.015,3);await sleep(2600)},
+  A.play('coffin',{vol:1,lp:5000,pos:[0,-.5,-2],wet:.6,dur:2});hit(1.8);await sleep(900)},
+ rooster:async()=>{A.play('rooster',{vol:.6,lp:2600,pos:[-7,1,-9],wet:.25});A.windTo(.04);A.rainTo(0);await sleep(2600)},
  locked:async()=>{await sleep(600);A.play('slam',{vol:.7,rate:.9,pos:[0,0,2.2],wet:.45,lp:1800});hit(.4);await sleep(500);A.play('door',{vol:.5,rate:.8,pos:[.4,0,5],wet:.6,lp:1600});await sleep(1200)},
- // the dead eyes: the same eye, greenish, close at the rim of the light; it does not run
- close:async()=>{await sleep(700);eyeSpawn({dist:.98,w:150,tint:[.74,.92,.72],life:5600,k:1,rate:.7});const br=A.play('breath',{vol:0,offset:3,dur:5,pos:[.2,0,-.7],wet:.2});if(br)A.set(br.g.gain,.6,.6);gutter(.4,900);await sleep(2600)},
- miss:async()=>{await sleep(900);shadowHands(2600);A.play('sigh',{vol:.3,rate:.8,pos:[-1.6,0,-1],wet:.5});await sleep(1500)},
- wings:async()=>{A.windTo(.3);A.droneTo(.08,2);gutter(.6,1300);for(let i=0;i<5;i++){shadowWing({near:i%2===0});await sleep(rnd(550,1000))}A.windTo(.14);await sleep(600)},
+ // she stands right at the circle: a dark mass in front of the candle, her cold breath; she does not move
+ close:async()=>{await sleep(600);presence(5600,{loom:true});const br=A.play('breath',{vol:0,offset:3,dur:5,pos:[.2,0,-.7],wet:.2});if(br)A.set(br.g.gain,.6,.6);gutter(.45,1200);await sleep(2600)},
+ miss:async()=>{await sleep(900);presence(3000);A.play('sigh',{vol:.3,rate:.8,pos:[-1.6,0,-1],wet:.5});await sleep(1500)},
+ wings:async()=>{A.windTo(.3);gutter(.6,1300);for(let i=0;i<6;i++){devil({near:i%3===1});await sleep(rnd(450,900))}A.windTo(.14);await sleep(600)},
  windows:async()=>{lightning({delay:1.3});await sleep(500);A.play('knock3',{vol:.7,pos:[-5,1.5,-1],lp:3200,wet:.55});await sleep(1200);
-  A.play('scratch',{vol:.55,pos:[5,1.5,-1.5],move:[[5,1.5,1.5,4]],lp:5000,wet:.6});shadowWing();await sleep(1500);
+  A.play('scratch',{vol:.55,pos:[5,1.5,-1.5],move:[[5,1.5,1.5,4]],lp:5000,wet:.6});devil({near:false});await sleep(1500);
   A.play('knock3',{vol:.6,pos:[5,1.5,-1.5],lp:3200,wet:.55,offset:1.8});await sleep(1400);nextBolt=performance.now()+rnd(16000,26000)},
  // the door right behind you: a real pounding recording and every blow shakes the church
- bang:async()=>{const pd=A.play('pound',{vol:.9,offset:4,pos:[0,.2,2],wet:.35,lp:2600});
-  for(let i=0;i<6;i++){const sd=rnd(-.5,.5);
-   A.play('slam',{vol:.85,rate:rnd(.5,.66),lp:1600,pos:[sd,0,2.2],wet:.4});
-   hit(rnd(.9,1.3));if(i===2)gutter(.7,1000);await sleep(rnd(600,900))}
+ bang:async()=>{const pd=A.play('pound',{vol:1,offset:4,pos:[0,.2,2],wet:.35,lp:3200});
+  const amp=[.76,.58,.82,.58,.74,.54];await sleep(660);
+  for(let i=0;i<6;i++){hit(.6+amp[i]*.9);if(i===2)gutter(.7,1000);await sleep(1165)}
   A.stop(pd,.8);await sleep(500)},
  wolves:async()=>{wolvesBed=A.play('pack',{vol:1.25,lp:3600,fadeIn:.8,pos:[-4,0,-4],move:[[-2,0,-6,25]],wet:.5});await sleep(1500)},
- crack:async()=>{A.play('creak',{vol:1,rate:1.15,pos:[0,-.4,-2.4],wet:.55});lightning({delay:.12,big:true});hit(2);gutter(.8,1400);A.droneTo(.11,1);await sleep(1600)},
- swarm:async()=>{A.windTo(.42);A.play('slam',{vol:1,rate:.7,pos:[0,0,6],wet:.8});A.play('bang',{vol:.9,rate:.8,pos:[0,0,5],wet:.7});hit(1.4);
-  A.play('crows',{vol:.45,rate:.55,lp:1400,pos:[-6,3,-4],wet:.7,when:.6,dur:5});
-  for(let i=0;i<10;i++){Math.random()<.55?shadowImp():shadowWing();await sleep(rnd(250,520))}A.windTo(.14);await sleep(500)},
+ crack:async()=>{A.play('creak',{vol:1,rate:1.15,pos:[0,-.4,-2.4],wet:.55});lightning({delay:.12,big:true});hit(2);gutter(.8,1400);await sleep(1600)},
+ swarm:async()=>{A.windTo(.42);A.play('smash',{vol:1,pos:[0,0,6],wet:.75,dur:3});hit(1.4);
+  A.play('crows',{vol:.4,rate:.92,lp:2600,pos:[-6,3,-4],wet:.7,when:.6,dur:5});
+  for(let i=0;i<12;i++){devil({near:Math.random()<.4});await sleep(rnd(220,480))}A.windTo(.14);await sleep(500)},
  // the candle goes out; something circles very close in the dark; then the match again
  search:async()=>{await sleep(900);await blowOut(-1);
   A.whisperEar(.7);A.play('steps',{vol:.9,offset:3,dur:5,lp:2400,pos:[2,-.5,0],move:around(1.3,1.6,.8,4.6),wet:.35});
@@ -803,72 +885,77 @@ const EV={
   A.wingsPass([4,1,-1],[-4,1,-1],1.2,.6);
   await sleep(2600);await relight()},
  call:async()=>{await sleep(1600);await lightning({shadow:true,delay:.9})},
- heavy:async()=>{A.windTo(0);A.rainTo(.05);A.set(A.room.g.gain,.015,1);A.droneTo(.03,2);if(wolvesBed)A.set(wolvesBed.g.gain,0,1);await sleep(1600);
-  A.play('howl',{vol:1.1,lp:3000,pos:[6,0,-5],wet:.55});await sleep(2600);
-  for(let i=0;i<6;i++){const z=-12+i*1.8;A.play('knock1',{rate:.4,vol:.95,lp:420,pos:[0,-1,z],wet:.6,dur:.55});hit(.25+i*.12);gutter(.12+i*.03,500);await sleep(950)}
+ // he comes: real giant steps from deep in the church; every flash shows him closer
+ heavy:async()=>{A.windTo(0);A.rainTo(.05);if(wolvesBed)A.set(wolvesBed.g.gain,0,1);crit.length=0;
+  await sleep(1500);
+  A.play('howl',{vol:1.1,lp:3000,pos:[6,0,-5],wet:.55});await sleep(2400);
+  for(let i=0;i<6;i++){const z=-12+i*1.8;A.stomp(z,.75+i*.07);hit(.25+i*.13);gutter(.12+i*.035,500);
+   if(i===2)lightning({delay:.15});await sleep(1100)}
   await lightning({shadow:true,big:true,delay:.25})},
- reveal:async()=>{await tween(2600,k=>{viyK=k},ss)},
- lids:async()=>{A.play('slam',{vol:.7,rate:.42,lp:300,pos:[0,-1,-2],wet:.85});A.droneTo(.14,4);gutter(.5,1300);await sleep(1600)},
- finale:async()=>{viyK=1;const br=A.play('heart',{vol:0,loop:true,pos:[0,-.3,.1],wet:0});finale={t:0,p:.24,br,ptx:tx,pty:ty,vx:0,vy:0,nextW:performance.now()+3000};leanImp+=1.2}
+ reveal:async()=>{A.breathEar(.25);await tween(2600,k=>{VY.K=k},ss)},
+ // «Подымите мне веки»: a voice from under the floor
+ lids:async()=>{A.underVoice();gutter(.5,1300);await sleep(1800)},
+ finale:async()=>{VY.K=1;const br=A.play('heart',{vol:0,loop:true,pos:[0,-.3,.1],wet:0});finale={t:0,p:.24,br,ptx:tx,pty:ty,vx:0,vy:0,nextW:performance.now()+3000};leanImp+=1.2}
 };
 
 /* ================= finale ================= */
 let finale=null;
-const scr2=$('#scream'),sc2=scr2.getContext('2d');let eyeMaskImg=null;loadImg('i/eyemask.png').then(i=>eyeMaskImg=i);
-let screamOn=false,sz=1;
-function drawScream(){
- const w=scr2.width=innerWidth,h=scr2.height=innerHeight;sc2.clearRect(0,0,w,h);
- if(eyeVid.readyState<2)return;
- const ew=w*1.25*sz,eh=ew*166/256,ex=(w-ew)/2,ey=(h-eh)/2-h*.02;
- sc2.globalCompositeOperation='source-over';sc2.filter='contrast(1.45) brightness(1.25) sepia(.35)';
- sc2.drawImage(eyeVid,ex,ey,ew,eh);sc2.filter='none';
- if(eyeMaskImg){sc2.globalCompositeOperation='destination-in';sc2.drawImage(eyeMaskImg,ex,ey,ew,eh)}
- // the socket: lids and skin darken the rim, a dirty warm cast over the white
- sc2.globalCompositeOperation='source-atop';
- const g=sc2.createRadialGradient(w/2,ey+eh*.5,eh*.18,w/2,ey+eh*.5,ew*.5);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.62,'rgba(20,6,0,.25)');g.addColorStop(1,'rgba(0,0,0,.95)');
- sc2.fillStyle=g;sc2.fillRect(0,0,w,h);
- sc2.fillStyle='rgba(120,70,30,.18)';sc2.fillRect(0,0,w,h);
- sc2.globalCompositeOperation='source-over';
+const screamEl=$('#scream'),screamImg=screamEl.querySelector('img');
+// the monsters stuck in the windows and doors at the second cock-crow: still shapes the dawn finds
+function stuckMonsters(){crit.length=0;fly.length=0;
+ [[.07,.2,150,-20],[.2,.1,120,15],[.36,.16,165,-8],[.55,.08,130,25],[.71,.18,160,-14],[.88,.11,140,10],[.95,.4,120,-30],[.04,.52,130,22],[.8,.62,115,-12]]
+  .forEach(([u,v,w,r],i)=>{const n='demon'+(1+i%3);if(IM[n])crit.push({img:IM[n],kind:'stuck',x:u*W,y:v*H,w,rot:r,fl:i%2?1:-1})})}
+async function dawnOver(){
+ // the night is over: grey light comes into the church, the monsters hang where the cock-crow caught them
+ stuckMonsters();
+ await Promise.all([tween(6500,k=>{dawn=k},ss),tween(2200,k=>{blk=Math.max(0,blk-k)})]);
 }
 async function endA(){
  const br=finale&&finale.br;finale=null;state='over';
- // the light reached him: no pause; the eye that watched you all three nights opens over everything
- A.stop(br,.02);A.hush();if(wolvesBed)A.stop(wolvesBed,.02);
- try{eyeVid.currentTime=.12}catch(e){}eyeVid.playbackRate=1;eyeVid.play().catch(()=>{});
- screamOn=true;sz=1;scr2.style.opacity=1;A.sting();hit(3.4);lightK=0;flameK=0;smoke=0;viyK=0;say('');
+ // the light touched him: at that very moment his face is in yours. No pause, no build-up (as in v5)
+ A.stop(br,.02);A.hush();if(wolvesBed)A.stop(wolvesBed,.05);fly.length=0;crit.length=0;SHD.length=0;
+ screamEl.style.opacity=1;A.sting();hit(3.4);lightK=0;flameK=0;smoke=0;say('');
  if(!RM){
-  tween(1500,k=>{sz=1+k*.42},t=>t);
-  await sleep(420);scr2.style.opacity=0;await sleep(45);scr2.style.opacity=1;hit(1.8);
-  await sleep(360);scr2.style.opacity=0;await sleep(55);scr2.style.opacity=1;
+  screamImg.animate([{transform:'scale(1.04) rotate(0deg)',filter:'contrast(1.1) brightness(1.15)'},{transform:'scale(1.07) rotate(-.6deg)',offset:.09},
+   {transform:'scale(1.36) rotate(.8deg)',filter:'contrast(1.35) brightness(1.05)',offset:.1},{transform:'scale(1.42) rotate(-.4deg)',offset:.55},{transform:'scale(1.55) rotate(.3deg)',filter:'contrast(1.2) brightness(.9)'}],{duration:1500,fill:'forwards'});
+  await sleep(420);screamEl.style.opacity=0;await sleep(40);screamEl.style.opacity=1;hit(1.8);
+  await sleep(360);screamEl.style.opacity=0;await sleep(55);screamEl.style.opacity=1;
   await sleep(650);
  }else await sleep(1400);
- scr2.style.opacity=0;screamOn=false;eyeVid.pause();A.windTo(0);
- await setWall(null);
- await sleep(1800);say('— Вот он! — закричал Вий и уставил на него железный палец.');
- await sleep(4200);say('Бездыханный грянулся он на землю, и тут же вылетел дух из него от страха.');
- await sleep(5200);say('Раздался петуший крик.');A.play('rooster',{vol:.65,lp:3000,pos:[-6,1,-9],wet:.3});
- await sleep(3800);say('');showEnd('a');
+ blk=1;screamEl.style.opacity=0;VY.K=0;A.windTo(0);A.rainTo(0,1);
+ await sleep(2200);say(ET('there'));
+ await sleep(4600);say(ET('fell'));A.play('fall',{vol:.7,lp:3500,pos:[0,-1.2,-.6],wet:.6,when:.8});
+ await sleep(5600);say(ET('cock2'));A.play('rooster',{vol:.7,lp:3200,pos:[-6,1,-9],wet:.3});A.windTo(.03,4);
+ await sleep(5200);say(ET('stuck'));dawnOver();
+ await sleep(8200);say(ET('last'));
+ await sleep(9500);say('');await tween(2600,k=>{blk=k});showEnd('a');
 }
 async function endB(){
- const br=finale&&finale.br;finale=null;state='over';A.stop(br,2);A.droneTo(0,3);A.rainTo(0,2);
+ const br=finale&&finale.br;finale=null;state='over';A.stop(br,2);A.rainTo(0,2);fly.length=0;
  A.play('rooster',{vol:.8,lp:3400,pos:[-5,1,-8],wet:.3});A.windTo(.04);
- say('Раздался петуший крик.');tween(2600,k=>{viyK=1-k});
+ // at the cock-crow he sinks back into the earth; the candle burns down; the dawn finds the rest stuck
+ say(ET('cock2'));A.stomp(-1,.5);tween(3400,k=>{VY.K=1-k},ss);
  await sleep(1500);
- await Promise.all([tween(5200,k=>{dawn=k}),tween(5200,k=>{flameK=1-k;lightK=1-k*.7}),(async()=>{await sleep(2600);smoke=1;A.wickOff(1)})()]);
- await sleep(2400);say('');showEnd('b');
+ (async()=>{await sleep(2600);smoke=1;A.wickOff(1)})();
+ tween(5200,k=>{flameK=1-k;lightK=1-k*.8});
+ await sleep(3600);say(ET('stuck'));await dawnOver();
+ await sleep(2400);say(ET('last'));
+ await sleep(9500);say('');await tween(2600,k=>{blk=k});showEnd('b');
 }
+let endKind='';
 function showEnd(kind){
- B.classList.remove('lit');
- $('#endKick').textContent=kind==='a'?'Конец':'Тайный конец';
- $('#endTitle').textContent=kind==='a'?'Хома глянул.':'Вы не глянули.';
- $('#endLead').textContent=kind==='a'?'Не вытерпел и глянул. А можно было не смотреть.':'Философ не вытерпел. Вы — выдержали до первых петухов.';
+ B.classList.remove('lit');endKind=kind;endText();
  $('#end').classList.add('on');
 }
+function endText(){if(!endKind)return;const a=endKind==='a';
+ $('#endKick').textContent=TX(a?'Конец':'Тайный конец');
+ $('#endTitle').textContent=TX(a?'Хома глянул.':'Вы не глянули.');
+ $('#endLead').textContent=TX(a?'Он посмотрел — и его увидели. Вам смотреть было не обязательно.':'Хома не выдержал. Вы — выдержали до вторых петухов.');}
 $('#credBtn').addEventListener('click',e=>{const c=$('#credits');c.classList.toggle('on');e.currentTarget.setAttribute('aria-expanded',c.classList.contains('on'))});
 $('#again').addEventListener('click',async()=>{
- $('#end').classList.remove('on');say('');smoke=0;dawn=0;viyK=0;bolt=0;vsh.k=0;
- EYE.on=false;SHD.length=0;nextLurk=nextBolt=1e12;await setWall(null);
- cur='pro';bi=-1;pending=false;busy=0;wolvesBed=null;A.set(A.room.g.gain,.035,2);
+ $('#end').classList.remove('on');say('');screamImg.getAnimations().forEach(a=>a.cancel());smoke=0;dawn=0;bolt=0;vsh.k=0;blk=0;VY.K=0;endKind='';
+ SHD.length=0;fly.length=0;crit.length=0;nextLurk=nextBolt=1e12;await setWall(null);
+ cur='pro';bi=-1;pending=false;busy=0;wolvesBed=null;
  await sleep(1200);await ignite();
 });
 
@@ -880,17 +967,16 @@ async function ignite(){
  state='igniting';lightK=0;flameK=0;moved=false;
  await sleep(700);await relight();
  state='lit';B.classList.add('lit');
- A.windTo(.05);A.droneTo(.02,4);
+ A.windTo(.05);
  await sleep(900);
  if(JUMP&&bi<0){let n=0;for(let i=0;i<JUMP;i++)if(BEATS[i].night)n=i;const id=BEATS[n].night;await setWall(id);cur=id;loadWall({n1:'n2',n2:'n3'}[id]||'n3');
-  const b=BED[id];A.windTo(b.wind);A.rainTo(b.rain);A.droneTo(b.drone,1);scheduleLurk(performance.now(),true);if(id==='n3')nextBolt=performance.now()+rnd(14000,22000);
-  if(JUMP>=32)viyK=1;showBeat(JUMP);return}
+  const b=BED[id];A.windTo(b.wind);A.rainTo(b.rain);scheduleLurk(performance.now(),true);if(id==='n3')nextBolt=performance.now()+rnd(14000,22000);
+  populate();if(JUMP>=32)VY.K=1;showBeat(JUMP);return}
  showBeat(0);
 }
 
 /* ================= frame ================= */
 let last=performance.now(),nextGut=last+rnd(9000,16000),nextAmb=last+rnd(9000,16000);
-const NOV=[0,0,0,0];
 function frame(now){
  requestAnimationFrame(frame);
  const dt=Math.min(.05,(now-last)/1000);last=now;T+=dt;
@@ -916,44 +1002,46 @@ function frame(now){
   else if(cur==='pro'||cur==='n1')A.play('crows',{vol:.22,lp:2400,offset:rnd(0,6),dur:3,pos:[side,3,-10],wet:.3});
   else if(cur==='n2')r<.7?A.play('knock1',{vol:.2,lp:1800,pos:[side,1,rnd(-6,6)],wet:.7}):A.play('scratch',{vol:.2,lp:3000,offset:rnd(0,2),dur:2,pos:[side,1.5,-4],wet:.7});
   else A.play(Math.random()<.5?'howl':'pack',{vol:.55,lp:2200,pos:[side,0,-7],dur:6,fadeIn:1,offset:rnd(0,20),wet:.45});
-  nextAmb=now+rnd(8000,15000)}
- if(lit&&flameK>.5&&Math.random()<dt*.5)A.sputter();
+  nextAmb=now+rnd(14000,24000)}
  if(smoke>0)smoke=Math.max(0,smoke-dt*.28);
  if(spark>0)spark=Math.max(0,spark-dt*3.5);
 
  let g=1,gs=0;if(gutT>0){gutT-=dt;gs=gut*Math.sin(Math.PI*clamp(1-gutT/gutDur));g=1-gs}
  const fl=RM?1:1+.035*(Math.sin(T*6.1)*.6+Math.sin(T*11.3+1)*.4)+.02*Math.sin(T*17.7);
  camStep(dt);
+ // a slow machine: render the church at a lower resolution (never below .5)
+ perfT+=dt;perfN++;if(perfT>3){if(perfT/perfN>1/38&&SC>.51&&G){SC=Math.max(.5,SC-.11);G.size()}perfT=0;perfN=0}
+ if(screamEl.style.opacity==='1')screamEl.style.transform=`translate(${cam.x.toFixed(1)}px,${cam.y.toFixed(1)}px) rotate(${(cam.r*.3).toFixed(2)}deg)`;
  const hx=x+cam.x*.5,hy=y+cam.y*.5;
  const R=R0*(.45+.55*lightK)*g*fl*(cur==='n3'?.93:1);
 
- if(lit&&!finale&&!busy&&now>=gateAt&&bi>=0){
+ if(lit&&!finale&&!busy&&now>=gateAt&&bi>=0&&!HOLD){
   if(pending||(mode==='auto'&&now-gateAt>900)){pending=false;$('#cue').classList.remove('on');showBeat(bi+1)}
   else if(mode==='scroll'&&now-Math.max(lastInput,gateAt)>5000)$('#cue').classList.add('on');
  }
  if(lit&&!busy&&!finale&&now>nextLurk){lurk();scheduleLurk(now)}
  if(lit&&!busy&&!finale&&now>nextBolt){lightning();nextBolt=now+rnd(22000,38000)}
- eyeStep(now,dt,R);
+ if(VY.K>0)VY.br=Math.sin(T*1.15)*.5+.5;
  if(finale){
   finale.t+=dt;const d=Math.hypot(x-finale.vx,y-finale.vy);
   if(finale.br)A.set(finale.br.g.gain,clamp(.15+finale.p*1.1)*.9,.3);
   if(finale.p>.55&&now>finale.nextW){A.whisperEar(.35+finale.p*.4);finale.nextW=now+rnd(2600,4200)}
   leanImp=clamp(leanImp+Math.sign(finale.vx-x)*dt*finale.p,-1.6,1.6);
   if(finale.p>.6&&Math.random()<dt*2)gutter(.25,500);
-  if(finale.p>.985||d<60)endA();
+  const[fx,fy]=viyFace(),fr=viyRect()[2]*.3;
+  if(finale.p>.985||d<fr||Math.hypot(tx-fx,ty-fy)<fr)endA();
   else if(finale.t>18)endB();
  }
- const occOn=drawOcc(now);
- if(G)G.draw({hasWall:wall?1:0,wallX:wx,L:[hx,hy,R,lightK*(.7+.3*g)*fl*1.05],bolt,dawn,viyK,viyR:wall?viyRect():NOV,
-  eyeK:EYE.on?EYE.k:0,eyeOpen:EYE.open,eyeR:[EYE.x-EYE.w/2,EYE.y-EYE.h/2,EYE.w,EYE.h],eyeTint:EYE.tint,occOn,flameK,wallK});
- if(screamOn)drawScream();
+ const sprOn=sprites(now,dt,R),occOn=drawOcc(now);
+ if(G)G.draw({hasWall:wall?1:0,wallX:wx,L:[hx,hy,R,lightK*(.7+.3*g)*fl*1.05],bolt,dawn,viyK:VY.K,viyR:wall?viyRect():[0,0,0,0],
+  vA:[T,0,0,VY.br],occOn,sprOn,flameK,wallK,blk});
  const hh=(.45+.55*g)*(RM?1:1+.04*Math.sin(T*13.7)+.025*Math.sin(T*23.1));
  flame.style.transform=`translate3d(${(hx-80).toFixed(1)}px,${(hy-163).toFixed(1)}px,0)`;
  if(FL)FL.draw({t:T,lean:leanS,h:hh,k:flameK,smoke,gust:clamp(gs+Math.abs(leanImp)*.25),spark});
 }
 document.addEventListener('visibilitychange',()=>{if(!A.ok)return;document.hidden?A.c.suspend():A.c.resume()});
 // test hook: expose state for the walk tests
-window.__viy={get state(){return state},get bi(){return bi},get eye(){return EYE.on},get eyeR(){return[EYE.x,EYE.y,EYE.w,EYE.h,EYE.k,eyeVid.readyState,eyeVid.currentTime,eyeVid.src.slice(-8)]},get shadows(){return SHD.length},get bolt(){return bolt},get vsh(){return vsh.k},get finale(){return finale&&finale.p},occ:()=>occC.toDataURL()};
+window.__viy={get state(){return state},get bi(){return bi},get shadows(){return SHD.length},get fly(){return fly.length},get crit(){return crit.map(c=>c.kind+(c.flee?'!':''))},get bolt(){return bolt},get vsh(){return vsh.k},get finale(){return finale&&finale.p},get viy(){return{...VY}},face:()=>viyFace(),light:()=>[x,y],occ:()=>occC.toDataURL(),spr:()=>spC.toDataURL(),dbg:o=>{Object.assign(VY,o.VY||{});if(o.bolt!=null)bolt=o.bolt;if(o.devil){devil({near:o.devil==='near',dur:1e9});fly[fly.length-1].t0=performance.now()-1e9*(o.at??.5)}if(o.pass){presence(1e9,{arms:true,ltr:true});SHD[SHD.length-1].t0=performance.now()-1e9*(o.at??.5)}}};
 })();
 </script>
 </body>
