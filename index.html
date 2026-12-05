@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Вий — три ночи в церкви</title>
+<meta name="description" content="Концепт-сайт по повести Н. В. Гоголя «Вий»: три ночи в старой церкви при свете одной свечи.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500&family=PT+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#ece6da;--ink2:#a39d92;--ink3:#6c675f;--line:#26231f;--sans:"IBM Plex Sans",Arial,sans-serif;--serif:"PT Serif",Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#000;overflow:hidden;height:100%}
+body{color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+body.lit{cursor:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+
+/* ============ intro: black and white, as approved ============ */
+#intro{position:fixed;inset:0;z-index:50;background:#000}
+.scr{position:absolute;inset:0;display:grid;place-items:center;padding:0 8vw;opacity:0;visibility:hidden;transition:opacity 1.2s ease,visibility 0s linear 1.2s}
+.scr.on{opacity:1;visibility:visible;transition:opacity 1.2s ease,visibility 0s}
+.box{max-width:620px;text-align:center}
+.h{font-size:13px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:#f0f0f0;margin-bottom:28px}
+.h::after{content:"";display:block;width:32px;height:1px;background:#555;margin:20px auto 0}
+.box p{font-size:16px;line-height:1.65;color:#9a9a9a;margin-bottom:14px}
+.box p b{font-weight:400;color:#e8e8e8}
+.ctl{margin-top:38px;display:flex;flex-direction:column;align-items:center;gap:24px}
+.opts{display:flex;gap:12px;height:44px}
+.seg{display:flex;border:1px solid #3a3a3a}
+.seg button{font-size:14px;color:#8a8a8a;padding:0 16px;transition:color .2s,background .2s}
+.seg button[aria-pressed=true]{color:#f0f0f0;background:#161616}
+.seg button:disabled{color:#4a4a4a;cursor:default}
+.tog{display:inline-flex;align-items:center;gap:9px;font-size:14px;color:#bdbdbd;border:1px solid #3a3a3a;padding:0 16px 0 12px;transition:border-color .2s,color .2s}
+.tog:hover,.tog:focus-visible{border-color:#777;color:#fff;outline:0}
+.tog .off,.tog[aria-pressed=false] .on{display:none}
+.tog[aria-pressed=false] .off{display:block}
+.btn,.go{font-size:14px;letter-spacing:.08em;color:#eaeaea;border:1px solid #6a6a6a;padding:12px 34px;transition:border-color .2s,color .2s}
+.btn:hover,.btn:focus-visible,.go:hover,.go:focus-visible{border-color:#eaeaea;color:#fff;outline:0}
+svg.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;overflow:visible;flex:none}
+.phones{display:flex;flex-direction:column;align-items:center}
+.phones svg.ic{width:44px;height:44px;stroke:#bdbdbd;stroke-width:1.4;margin-bottom:22px}
+.phones p{font-size:14px;color:#8a8a8a}
+.presents{font-size:15px;letter-spacing:.32em;text-transform:lowercase;color:#bdbdbd}
+.epi{max-width:560px;text-align:left}
+.epi p{font-family:var(--serif);font-style:italic;font-size:19px;line-height:1.6;color:#bcbcbc;margin-bottom:12px}
+.epi .by{font-family:var(--sans);font-style:normal;font-size:14px;color:#7d7d7d;margin-top:22px;text-align:right}
+.kicker{font-size:12px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:#8a8a8a}
+
+/* ============ stage: the nights crossfade, slow drift ============ */
+#stage{position:fixed;inset:-2%;will-change:transform;z-index:1;overflow:hidden;background:#000}
+.layer{position:absolute;inset:-6%;background:#000 center/cover no-repeat;opacity:0;transition:opacity 3.2s ease,filter 4s ease;will-change:opacity,transform}
+.layer.on{opacity:1;animation:drift 70s ease-in-out infinite alternate}
+.layer.dawn{filter:saturate(.35) brightness(.9) contrast(.95)}
+@keyframes drift{from{transform:scale(1.07) translate(.6%,-.4%)}to{transform:scale(1) translate(-.6%,.5%)}}
+.paint{position:absolute;font-family:var(--serif);color:#3a2414;mix-blend-mode:multiply;opacity:.7;letter-spacing:.14em;pointer-events:none;user-select:none;filter:blur(.35px)}
+#viyImg{position:absolute;width:310px;opacity:0;filter:grayscale(.45) brightness(.8) contrast(1.15);pointer-events:none;
+  -webkit-mask-image:radial-gradient(ellipse 50% 55% at 50% 45%,#000 45%,transparent 80%);mask-image:radial-gradient(ellipse 50% 55% at 50% 45%,#000 45%,transparent 80%)}
+
+#dark{position:fixed;inset:0;width:100%;height:100%;z-index:10;pointer-events:none}
+#flock{position:fixed;inset:0;z-index:9;pointer-events:none;overflow:hidden}
+#flock img{position:absolute;left:0;top:0;will-change:transform}
+#flame{position:fixed;left:0;top:0;width:160px;height:300px;z-index:12;pointer-events:none;mix-blend-mode:screen;will-change:transform}
+
+/* subtitles: words surface one after another */
+#sub{position:fixed;left:50%;bottom:10vh;transform:translateX(-50%);z-index:20;width:min(760px,84vw);text-align:center;pointer-events:none;
+  font-family:var(--serif);font-size:21px;line-height:1.6;color:#e4e1db;text-shadow:0 0 16px #000,0 0 5px #000;transition:opacity .55s ease,transform .55s ease}
+#sub span{display:inline-block;opacity:0;filter:blur(5px);transform:translateY(5px);transition:opacity .7s ease,filter .9s ease,transform .9s ease}
+#sub.in span{opacity:1;filter:blur(0);transform:none}
+#sub.out{opacity:0;transform:translate(-50%,-8px)}
+#night{position:fixed;inset:0;z-index:20;display:grid;place-items:center;pointer-events:none;opacity:0;transition:opacity 1.6s ease}
+#night.on{opacity:1}
+#night p{font-family:var(--serif);font-size:17px;letter-spacing:.42em;text-transform:uppercase;color:#8d8a84;padding-left:.42em}
+
+/* Viy looks back */
+#scream{position:fixed;inset:-4%;z-index:30;background:#000;opacity:0;pointer-events:none;overflow:hidden;will-change:transform}
+#scream img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:52% 40%;transform-origin:52% 43%;
+  -webkit-mask-image:radial-gradient(ellipse 58% 70% at 52% 45%,#000 40%,transparent 92%);mask-image:radial-gradient(ellipse 58% 70% at 52% 45%,#000 40%,transparent 92%)}
+
+#end{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:0 8vw;opacity:0;visibility:hidden;transition:opacity 1.8s ease,visibility 0s linear 1.8s;background:#000}
+#end.on{opacity:1;visibility:visible;transition:opacity 1.8s ease,visibility 0s}
+#end .box{width:min(560px,100%)}
+#end h2{font-family:var(--serif);font-weight:400;font-size:34px;line-height:1.25;margin:16px 0 14px;color:#ece9e3}
+#end .lead{font-family:var(--serif);font-style:italic;font-size:18px;line-height:1.6;color:#9a9690}
+#end .meta{font-size:13px;color:#66625c;margin-top:28px;padding-top:16px;border-top:1px solid #222}
+#end .row{display:flex;gap:12px;margin-top:30px;justify-content:center}
+#end .tog{height:44px;padding:0 18px}
+#credits{display:none;margin-top:22px;font-size:12px;line-height:1.7;color:#66625c;max-height:34vh;overflow:auto;text-align:left}
+#credits.on{display:block}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-phones" viewBox="0 0 48 48"><path d="M8 30v-6a16 16 0 0 1 32 0v6"/><rect x="6" y="28" width="8" height="12" rx="2"/><rect x="34" y="28" width="8" height="12" rx="2"/></symbol>
+  <symbol id="i-phones-off" viewBox="0 0 48 48"><path d="M8 30v-6a16 16 0 0 1 32 0v6"/><rect x="6" y="28" width="8" height="12" rx="2"/><rect x="34" y="28" width="8" height="12" rx="2"/><path d="M6 6l36 36" stroke="#000" stroke-width="5"/><path d="M6 6l36 36"/></symbol>
+</svg>
+
+<div id="intro">
+  <section class="scr" id="s-phones">
+    <div class="phones"><svg class="ic"><use href="#i-phones"/></svg><p>Для полного погружения рекомендуем наушники</p></div>
+  </section>
+
+  <section class="scr" id="s-warn" aria-label="Предупреждение">
+    <div class="box">
+      <p class="h">Предупреждение</p>
+      <p>Сайт содержит сцены, которые могут вас напугать: <b>внезапные звуки</b>, <b>резкие вспышки света</b> и <b>неожиданно появляющиеся изображения</b>.</p>
+      <p>Не рекомендуется людям с фоточувствительной эпилепсией и сердечно-сосудистыми заболеваниями.</p>
+      <div class="ctl">
+        <div class="opts">
+          <div class="seg" role="group" aria-label="Язык">
+            <button type="button" aria-pressed="true">Русский</button>
+            <button type="button" disabled title="Скоро">English</button>
+          </div>
+          <button class="tog" id="sndTog" type="button" aria-pressed="true">
+            <svg class="ic on"><use href="#i-phones"/></svg><svg class="ic off"><use href="#i-phones-off"/></svg><span>Звук</span>
+          </button>
+        </div>
+        <button class="btn" id="go" type="button">Продолжить</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="scr" id="s-pres"><div class="box"><p class="presents">rovpath представляет</p></div></section>
+
+  <section class="scr" id="s-epi">
+    <div class="epi">
+      <p>Вий — есть колоссальное создание простонародного воображения. Таким именем называется у малороссиян начальник гномов, у которого веки на глазах идут до самой земли. Вся эта повесть есть народное предание.</p>
+      <p class="by">Н. В. Гоголь, «Вий», 1835</p>
+    </div>
+  </section>
+</div>
+
+<div id="stage" aria-hidden="true">
+  <div class="layer" id="L-n1" data-bg="i/n1.webp"><span class="paint" id="egg1" style="left:49%;top:64%;font-size:15px;display:none">не гляди</span></div>
+  <div class="layer" id="L-n2" data-bg="i/n2.webp"></div>
+  <div class="layer" id="L-n3" data-bg="i/n3.webp"><span class="paint" style="left:9%;top:80%;font-size:22px">Вій</span><img id="viyImg" src="i/viy.webp" alt=""></div>
+</div>
+
+<canvas id="dark" aria-hidden="true"></canvas>
+<div id="flock" aria-hidden="true"></div>
+<canvas id="flame" aria-hidden="true"></canvas>
+<div id="night" aria-hidden="true"><p></p></div>
+<p id="sub" aria-live="polite"></p>
+<div id="scream" aria-hidden="true"><img src="i/scream.webp" alt=""></div>
+
+<div id="end">
+  <div class="box">
+    <p class="kicker" id="endKick"></p>
+    <h2 id="endTitle"></h2>
+    <p class="lead" id="endLead"></p>
+    <p class="meta">Н. В. Гоголь, «Вий». Концепт-сайт rovpath.</p>
+    <div class="row">
+      <button class="go" id="again" type="button">Начать заново</button>
+      <button class="tog" id="credBtn" type="button" aria-expanded="false">Источники</button>
+    </div>
+    <div id="credits">
+      Текст: Н. В. Гоголь, «Вий» (ред. 1842), Викитека — общественное достояние.<br>
+      Иконостас деревянной церкви в Подгайчиках — фото Stanislav Klosovskyi, CC BY-SA 4.0.<br>
+      «Страшный суд», 1560-е, с. Мшанец (и вырезанные из неё фигуры бесов) — фото Dobrogroza, CC BY-SA 4.0.<br>
+      «Страшный суд», Украина (стена третьей ночи) — Wikimedia Commons, CC BY 4.0 (автор фото на странице файла не указан).<br>
+      Вий — дьявол с фрески «Страшного суда», фото Petar Milošević, общественное достояние.<br>
+      Звуки, Wikimedia Commons: Howling wind (Tvabutzku1234, CC0), Wolf howls (PD), Knocking on wood or door (stephan, PD),
+      Door knocker audio (Mx. Granger, CC0), Medium rooster crowing (alys, PD), Pasos en escalera de caracol (Hippocampuz, CC BY-SA 4.0),
+      Carrion Crow W1CDR0001425 (CC BY-SA 4.0), Creaky wooden casket (stephan, PD), Heavy breathing 2 (ezwa, PD),
+      Slam closet door и Scratching metal door (Gravity Sound, CC BY 4.0).<br>
+      Изображения и звуки обработаны: кадрирование, цвет, громкость, длина. Лицензии CC BY-SA распространяются на изменённые файлы.
+    </div>
+  </div>
+</div>
+
+<script src="a/snd.js"></script>
+<script>
+(()=>{
+'use strict';
+const $=s=>document.querySelector(s);
+const B=document.body;
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp=(v,a=0,b=1)=>v<a?a:v>b?b:v, rnd=(a,b)=>a+Math.random()*(b-a);
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const oc=t=>1-Math.pow(1-t,3), io=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2, ss=t=>t*t*(3-2*t);
+function tween(ms,fn,ease=io){return new Promise(r=>{const t0=performance.now();const f=n=>{const k=clamp((n-t0)/ms);fn(ease(k));k<1?requestAnimationFrame(f):r()};requestAnimationFrame(f)})}
+
+/* ================= sound: a wooden church around the listener =================
+   every clip: optional filter -> gain -> HRTF panner -> master + reverb send */
+const A={ok:false,buf:{},
+ async init(on){
+  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+  const c=this.c=new AC();
+  const comp=c.createDynamicsCompressor();comp.threshold.value=-14;comp.ratio.value=4;comp.connect(c.destination);
+  this.m=c.createGain();this.m.gain.value=on?1:0;this.m.connect(comp);
+  const len=c.sampleRate*3.4|0,ir=c.createBuffer(2,len,c.sampleRate);
+  for(let ch=0;ch<2;ch++){const d=ir.getChannelData(ch);for(let i=0;i<len;i++){const k=i/len;d[i]=i<c.sampleRate*.015?0:(Math.random()*2-1)*Math.pow(1-k,3.2)}}
+  this.rev=c.createConvolver();this.rev.buffer=ir;const rlp=c.createBiquadFilter();rlp.type='lowpass';rlp.frequency.value=2800;this.rev.connect(rlp);rlp.connect(this.m);
+  const n=c.sampleRate*2|0,nb=c.createBuffer(1,n,c.sampleRate),d=nb.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;this.nb=nb;
+  this.ok=true;
+  const S=window.SND||{};
+  await Promise.all(Object.keys(S).map(async k=>{
+   try{const bin=atob(S[k].split(',')[1]),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);this.buf[k]=await c.decodeAudioData(u.buffer)}catch(e){console.warn('audio',k,e)}}));
+  this.wind=this.play('wind',{loop:true,vol:0,lp:700,wet:.15});this.windBase=0;
+  this.room=this.noiseLoop(110,.04);
+  this.drone();
+ },
+ set(p,v,tc=.3){if(this.ok&&p)p.setTargetAtTime(v,this.c.currentTime,tc)},
+ toggle(v){if(!this.ok)return;this.set(this.m.gain,v?1:0,.08);if(v&&this.c.state==='suspended')this.c.resume()},
+ out(node,{vol=1,pos=null,wet=.35,lp=0,move=null,when=0}){
+  const c=this.c;let n=node,f=null;
+  if(lp){f=c.createBiquadFilter();f.type='lowpass';f.frequency.value=lp;n.connect(f);n=f}
+  const g=c.createGain();g.gain.value=vol;n.connect(g);
+  let p=g;
+  if(pos){p=c.createPanner();p.panningModel='HRTF';p.distanceModel='inverse';p.refDistance=1.6;
+   const t=c.currentTime+when;
+   if(p.positionX){p.positionX.setValueAtTime(pos[0],t);p.positionY.setValueAtTime(pos[1],t);p.positionZ.setValueAtTime(pos[2],t);
+    if(move)move.forEach(([x,y,z,at])=>{p.positionX.linearRampToValueAtTime(x,t+at);p.positionY.linearRampToValueAtTime(y,t+at);p.positionZ.linearRampToValueAtTime(z,t+at)})}
+   else p.setPosition(...pos);
+   g.connect(p)}
+  p.connect(this.m);
+  if(wet){const w=c.createGain();w.gain.value=wet;p.connect(w);w.connect(this.rev)}
+  return{g,f};
+ },
+ play(k,o={}){
+  if(!this.ok||!this.buf[k])return null;
+  const c=this.c,s=c.createBufferSource();s.buffer=this.buf[k];s.loop=!!o.loop;s.playbackRate.value=o.rate||1;
+  const h=this.out(s,o),t=c.currentTime+(o.when||0);
+  if(o.fadeIn){h.g.gain.setValueAtTime(0,t);h.g.gain.linearRampToValueAtTime(o.vol??1,t+o.fadeIn)}
+  s.start(t,o.offset||0,o.dur);return{s,...h};
+ },
+ stop(h,fade=.5){if(!h||!this.ok)return;const t=this.c.currentTime;h.g.gain.cancelScheduledValues(t);h.g.gain.setTargetAtTime(0,t,Math.max(.005,fade/3));try{h.s.stop(t+fade+.3)}catch(e){}},
+ noiseLoop(f,vol){const c=this.c,s=c.createBufferSource();s.buffer=this.nb;s.loop=true;const h=this.out(s,{vol,wet:0,lp:f});s.start();return{s,...h}},
+ noise(dur,{type='bandpass',f=1000,q=1,vol=.5,att=.01,fTo=null,when=0,pos=null,move=null,wet=.4}={}){
+  if(!this.ok)return;const c=this.c,t=c.currentTime+when,s=c.createBufferSource();s.buffer=this.nb;
+  const fl=c.createBiquadFilter();fl.type=type;fl.frequency.value=f;fl.Q.value=q;s.connect(fl);
+  const h=this.out(fl,{vol:0,pos,move,wet,when});h.g.gain.setValueAtTime(.0001,t);h.g.gain.linearRampToValueAtTime(vol,t+att);h.g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  if(fTo)fl.frequency.exponentialRampToValueAtTime(fTo,t+dur);
+  s.start(t,Math.random()*1.5);s.stop(t+dur+.05);
+ },
+ // low unease under everything; rises night by night
+ drone(){const c=this.c,lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=120;lp.Q.value=2;
+  [41.2,41.5,61.7].forEach(f=>{const o=c.createOscillator();o.type='sawtooth';o.frequency.value=f;o.connect(lp);o.start()});
+  const lfo=c.createOscillator(),ld=c.createGain();lfo.frequency.value=.06;ld.gain.value=45;lfo.connect(ld);ld.connect(lp.frequency);lfo.start();
+  this.dr=c.createGain();this.dr.gain.value=0;lp.connect(this.dr);this.dr.connect(this.m);const w=c.createGain();w.gain.value=.5;this.dr.connect(w);w.connect(this.rev)},
+ droneTo(v,tc=3){this.set(this.dr&&this.dr.gain,v,tc)},
+ gust(v=.55,ms=1800){if(!this.ok||!this.wind)return;const g=this.wind.g.gain,f=this.wind.f.frequency,t=this.c.currentTime;
+  g.cancelScheduledValues(t);g.setTargetAtTime(v,t,.25);g.setTargetAtTime(this.windBase,t+ms/1000,.9);
+  f.cancelScheduledValues(t);f.setTargetAtTime(1700,t,.3);f.setTargetAtTime(700,t+ms/1000,1)},
+ windTo(v){this.windBase=v;if(this.wind)this.set(this.wind.g.gain,v,1.6)},
+ // match: dry scrape, then (if it catches) a flare hiss and crackle
+ strike(catches){const P=[.15,-.25,-.5];
+  for(let i=0;i<7;i++)this.noise(.035,{f:rnd(1800,4800),q:1.3,vol:rnd(.1,.28),att:.003,when:i*rnd(.018,.03),pos:P,wet:.12});
+  if(!catches)return;
+  this.noise(.7,{f:800,fTo:3200,q:.5,vol:.3,att:.02,when:.16,pos:P,wet:.2});
+  this.noise(1.8,{type:'lowpass',f:260,fTo:900,vol:.16,att:.3,when:.3,pos:[0,-.2,-.5],wet:.15});
+  for(let i=0;i<6;i++)this.noise(.02,{type:'highpass',f:3200,vol:rnd(.04,.1),att:.002,when:.25+rnd(0,1.1),pos:P,wet:.08})},
+ puff(){this.noise(.45,{type:'lowpass',f:520,fTo:180,vol:.3,att:.04,pos:[0,-.1,-.45],wet:.25})},
+ sputter(){this.noise(.04,{type:'highpass',f:rnd(1800,3500),vol:rnd(.015,.045),att:.003,pos:[0,-.2,-.6],wet:.05})},
+ // wings: filtered noise beaten by a slow oscillator, travelling with the creature
+ wings(from,to,dur,vol=.4){
+  if(!this.ok)return;const c=this.c,t=c.currentTime,s=c.createBufferSource();s.buffer=this.nb;s.loop=true;
+  const bp=c.createBiquadFilter();bp.type='bandpass';bp.frequency.value=rnd(350,600);bp.Q.value=.7;
+  const am=c.createGain();am.gain.value=.5;const lfo=c.createOscillator(),dp=c.createGain();lfo.type='triangle';lfo.frequency.value=rnd(5.5,8.5);dp.gain.value=.5;lfo.connect(dp);dp.connect(am.gain);
+  s.connect(bp);bp.connect(am);
+  const h=this.out(am,{vol:0,pos:from,move:[[...to,dur]],wet:.45});
+  h.g.gain.setValueAtTime(0,t);h.g.gain.linearRampToValueAtTime(vol,t+dur*.45);h.g.gain.linearRampToValueAtTime(0,t+dur);
+  s.start(t,Math.random());lfo.start(t);s.stop(t+dur+.1);lfo.stop(t+dur+.1)},
+ sting(){const P=[0,0,-.4];
+  this.play('slam',{vol:1,rate:.45,lp:2200,pos:P,wet:.6});
+  this.play('creak',{vol:1,rate:1.7,pos:P,wet:.5});
+  this.play('breath',{vol:1,rate:.5,offset:2,dur:1.8,pos:P,wet:.5});
+  this.noise(1.3,{f:2000,fTo:300,q:.6,vol:.6,att:.004,pos:P,wet:.6});
+  const c=this.c,t=c.currentTime,o=c.createOscillator(),g=c.createGain();o.frequency.setValueAtTime(95,t);o.frequency.exponentialRampToValueAtTime(26,t+1.5);
+  g.gain.setValueAtTime(.9,t);g.gain.exponentialRampToValueAtTime(.001,t+1.6);o.connect(g);g.connect(this.m);o.start(t);o.stop(t+1.7)},
+ hush(){['wind','room'].forEach(k=>this[k]&&this.set(this[k].g.gain,0,.02));this.droneTo(0,.02)}
+};
+
+/* ================= intro (approved, unchanged) ================= */
+let soundOn=true,state='intro';
+const scr=id=>$('#'+id);
+const show=id=>scr(id).classList.add('on');
+const hide=async id=>{scr(id).classList.remove('on');await sleep(1250)};
+let skip=null;
+const waitOrSkip=ms=>new Promise(r=>{const t=setTimeout(r,ms);skip=()=>{clearTimeout(t);r()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&skip)skip()});
+$('#intro').addEventListener('click',e=>{if(skip&&!e.target.closest('button'))skip()});
+function setSoundUI(v){const t=$('#sndTog');t.setAttribute('aria-pressed',v);t.querySelector('span').textContent=v?'Звук':'Без звука'}
+$('#sndTog').addEventListener('click',()=>{soundOn=!soundOn;setSoundUI(soundOn)});
+document.addEventListener('keydown',e=>{if((e.key==='m'||e.key==='ь')&&state!=='intro'){soundOn=!soundOn;A.toggle(soundOn)}});
+const JUMP=+((location.hash.match(/^#b=(\d+)/)||[])[1]||0);
+(async()=>{
+ if(JUMP){await A.init(true);$('#intro').remove();start();return}
+ await sleep(500);
+ show('s-phones');await waitOrSkip(3200);skip=null;await hide('s-phones');
+ show('s-warn');$('#go').focus({preventScroll:true});
+ await new Promise(r=>$('#go').addEventListener('click',r,{once:true}));
+ const ready=A.init(soundOn);
+ await hide('s-warn');
+ show('s-pres');await waitOrSkip(3000);await hide('s-pres');
+ show('s-epi');await waitOrSkip(7500);skip=null;await hide('s-epi');
+ await ready;
+ $('#intro').remove();
+ start();
+})();
+
+/* ================= the candle: flame shader =================
+   the canvas has no visible box: everything is multiplied by a soft envelope that is zero at its edges */
+const flame=$('#flame');
+const FL=(()=>{
+ const DPR=Math.min(devicePixelRatio||1,2);flame.width=160*DPR;flame.height=300*DPR;
+ const gl=flame.getContext('webgl',{premultipliedAlpha:false,antialias:false,alpha:false});if(!gl)return null;
+ const fs=`precision mediump float;
+uniform vec2 res;uniform float t,lean,h,k,smoke,gust,spark;
+float hs(float n){return fract(sin(n)*43758.5453);}
+float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+ return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.,1.)),f.x),f.y);}
+float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<4;i++){v+=a*noise(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return v;}
+void main(){
+ vec2 uv=gl_FragCoord.xy/res;float asp=res.x/res.y;
+ vec2 p=vec2((uv.x-.5)*asp,uv.y-.36);
+ vec3 col=vec3(0.);
+ float lit=k*(.35+.65*h);
+ /* beeswax church candle: soft cylinder, melted rim, two drips, light inside the wax near the top */
+ float top=-.008,cw=.041;
+ float ex=p.x/cw,rim=.010*sqrt(max(0.,1.-ex*ex));
+ if(p.y<top+.014){
+  float depth=top-rim-p.y;
+  float body=(1.-smoothstep(.92,1.,abs(ex)))*step(p.y,top-rim);
+  float drip=smoothstep(.0075,.003,abs(p.x-cw*.55))*step(top-.07,p.y)+smoothstep(.009,.004,length(vec2(p.x-cw*.55,p.y-(top-.07))));
+  drip+=smoothstep(.006,.0025,abs(p.x+cw*.32))*step(top-.035,p.y)+smoothstep(.007,.003,length(vec2(p.x+cw*.32,p.y-(top-.035))));
+  drip=clamp(drip,0.,1.)*step(p.y,top-rim*.3);
+  float side=pow(max(0.,1.-ex*ex),.6);
+  float l=exp(-depth*9.)*.45+.025;
+  float sss=exp(-depth*24.)*.55;
+  vec3 wax=vec3(.86,.72,.5)*(l+drip*.2*exp(-depth*12.))*side+vec3(1.,.48,.16)*sss*side;
+  col+=wax*body*lit;
+  float topE=length(vec2(ex,(p.y-top)/.010));
+  float pool=(1.-smoothstep(.8,1.,topE))*step(top-rim,p.y);
+  col+=vec3(1.,.64,.3)*pool*(.55-.35*topE)*lit;
+  col+=vec3(1.,.8,.55)*smoothstep(.06,.0,abs(topE-1.))*step(top-rim-.002,p.y)*.2*lit;
+ }
+ float H=.23*h*k;
+ if(H>.002){
+  float yn=p.y/H,yc=clamp(yn,0.,1.3);
+  float wob=(fbm(vec2(p.y*7.-t*3.,t*.8))-.5)*(.035+gust*.1)+sin(t*8.3+p.y*26.)*.003*(1.+gust*4.);
+  vec2 q=p;q.x-=(lean*.1+wob)*yc*yc;q.y-=H*.36;
+  float up=clamp(q.y/(H*.64),0.,1.);
+  float taper=max(1.-up*.35-up*up*.55,.04);
+  float W=.025*(.7+.3*k)*(1.+gust*.3);
+  float e=length(vec2(q.x/(W*taper),q.y/(q.y>0.?H*.64:H*.36)));
+  float a=clamp(1.-e,0.,1.);
+  float n=fbm(vec2(q.x*30.,q.y*14.-t*5.));
+  a=clamp(a*(1.+(n-.5)*(.6+gust*1.4)*smoothstep(0.,1.,yn)),0.,1.);
+  vec3 c=mix(vec3(.9,.26,.03),vec3(1.,.62,.2),smoothstep(0.,.25,a));
+  c=mix(c,vec3(1.,.93,.78),smoothstep(.3,.75,a));
+  c+=vec3(.14,.11,.07)*smoothstep(.55,.9,a)*smoothstep(.85,.2,yn);
+  c=mix(c,c*vec3(1.,.7,.42),clamp(1.-h,0.,1.));
+  float blue=smoothstep(.25,-.05,yn)*smoothstep(.03,.3,a)*(1.-smoothstep(.4,.8,a));
+  blue=max(blue,(1.-k)*.75*smoothstep(.02,.2,a));
+  c=mix(c,vec3(.25,.4,1.)*.8,blue*.85);
+  float dz=smoothstep(.15,.0,length(vec2(q.x*2.4,p.y-H*.08)))*.45;
+  col+=c*smoothstep(0.,.14,a)*(1.-dz);
+  float m=exp(-pow(length(vec2(q.x/(W*2.),q.y/(H*.85))),2.)*1.4);
+  col+=vec3(1.,.45,.12)*m*.13*k*h;
+  for(int i=0;i<3;i++){float fi=float(i),ph=fract(t*.21+fi*.37),sd=floor(t*.21+fi*.37)+fi*7.;
+   vec2 em=vec2((hs(sd)-.5)*.04+sin(ph*5.+sd)*.012+lean*.03*ph,H*.95+ph*.3);float d=length(p-em);
+   col+=vec3(1.,.55,.2)*exp(-d*d*70000.)*(1.-ph)*step(.55,hs(sd+3.))*k*h;}
+ }
+ if(spark>.01){
+  for(int i=0;i<7;i++){float fi=float(i),sd=floor(t*14.)+fi*3.1;
+   vec2 sp=vec2((hs(sd)-.5)*.09,.01+hs(sd+1.)*.07*(1.-spark));float d=length(p-sp);
+   col+=vec3(1.,.72,.35)*exp(-d*d*120000.)*spark*step(.35,hs(sd+2.));}
+  col+=vec3(1.,.55,.2)*exp(-dot(p-vec2(0.,.02),p-vec2(0.,.02))*260.)*spark*.5;
+ }
+ if(smoke>.01){
+  float y=p.y-.012;float xo=sin(y*16.-t*1.7)*.012*y*5.+(fbm(vec2(y*6.-t*.9,t*.3))-.5)*.05*y*4.+lean*.02*y*8.;
+  float wdt=.004+y*.05;float s=exp(-pow((p.x-xo)/wdt,2.))*smoothstep(0.,.03,y)*smoothstep(.6,.08,y);
+  s*=.55+.9*fbm(vec2(p.x*24.,y*9.-t*1.4));
+  col+=vec3(.5,.48,.46)*s*smoke*.5;
+ }
+ float wx=p.x-sin(clamp(p.y,0.,.018)*90.)*.0022;
+ float wk=(1.-smoothstep(.0025,.0045,abs(wx)))*step(-.014,p.y)*step(p.y,.017);
+ col=mix(col,vec3(.04,.025,.02),wk*.85);
+ col+=vec3(1.,.33,.07)*wk*smoothstep(.006,.017,p.y)*max(k*.6,smoke*.9);
+ float env=(1.-smoothstep(.12,.24,abs(p.x)))*smoothstep(-.35,-.16,p.y)*(1.-smoothstep(.48,.62,p.y));
+ gl_FragColor=vec4(col*env,1.);
+}`;
+ const sh=(type,src)=>{const o=gl.createShader(type);gl.shaderSource(o,src);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(o));return o};
+ let pr;try{pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);gl.useProgram(pr)}catch(e){console.warn(e);return null}
+ const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+ const al=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(al);gl.vertexAttribPointer(al,2,gl.FLOAT,false,0,0);
+ const U={};['res','t','lean','h','k','smoke','gust','spark'].forEach(n=>U[n]=gl.getUniformLocation(pr,n));
+ gl.viewport(0,0,flame.width,flame.height);gl.uniform2f(U.res,flame.width,flame.height);
+ let blank=false;
+ return{draw(o){
+  if(o.k<.001&&o.smoke<.001&&o.spark<.001){if(blank)return;blank=true}else blank=false;
+  for(const n in o)gl.uniform1f(U[n],o[n]);gl.drawArrays(gl.TRIANGLES,0,3)}};
+})();
+
+/* ================= darkness ================= */
+const dark=$('#dark'),dc=dark.getContext('2d');
+const S=.3;let W,H,R0;
+function resize(){W=innerWidth;H=innerHeight;dark.width=Math.ceil(W*S);dark.height=Math.ceil(H*S);R0=Math.min(260,Math.max(180,Math.hypot(W,H)*.16))}
+addEventListener('resize',resize);
+const STOPS=[...Array(13)].map((_,i)=>{const k=i/12;return[k,`rgba(0,0,0,${(.97*Math.pow(1-k,1.6)*(1-.25*k*k)).toFixed(3)})`]});
+let lightK=0,flameK=0,smoke=0,spark=0,gut=0,gutT=0,gutDur=1,veil=null;
+function drawDark(cx,cy,R,fy){
+ const c=dc,w=dark.width,h=dark.height;
+ c.globalCompositeOperation='source-over';c.clearRect(0,0,w,h);
+ c.fillStyle=veil==null?'#000':`rgba(0,0,0,${veil})`;c.fillRect(0,0,w,h);
+ const X=cx*S,Y=cy*S,r=R*S;if(r<1)return;
+ c.globalCompositeOperation='destination-out';
+ const g=c.createRadialGradient(X,Y,0,X,Y,r);STOPS.forEach(([k,v])=>g.addColorStop(k,v));
+ c.fillStyle=g;c.beginPath();c.arc(X,Y,r,0,6.2832);c.fill();
+ // warm glow only close to the flame (no brown wash over the whole circle)
+ c.globalCompositeOperation='lighter';
+ const gr=Math.max(1,r*.42),FY=fy*S,g2=c.createRadialGradient(X,FY,0,X,FY,gr);
+ g2.addColorStop(0,`rgba(255,150,70,${(.14*flameK).toFixed(3)})`);g2.addColorStop(.45,`rgba(255,120,45,${(.04*flameK).toFixed(3)})`);g2.addColorStop(1,'rgba(255,100,30,0)');
+ c.fillStyle=g2;c.beginPath();c.arc(X,FY,gr,0,6.2832);c.fill();
+ c.globalCompositeOperation='source-over';
+}
+function gutter(depth=.55,dur=1000){if(RM)depth*=.5;gut=depth;gutDur=dur/1000;gutT=gutDur;A.gust(.3+depth*.35,dur+300);setTimeout(()=>{smoke=Math.max(smoke,depth*.7)},dur*.5)}
+
+/* ================= camera: a damped spring, kicked by blows ================= */
+const stageEl=$('#stage'),screamEl=$('#scream');
+const cam={x:0,y:0,r:0,vx:0,vy:0,vr:0};let camTr='';
+function hit(p=1){if(RM)p*=.3;const a=rnd(-.6,.6);cam.vx+=Math.sin(a)*p*220;cam.vy+=p*rnd(180,260);cam.vr+=rnd(-1,1)*p*7}
+function camStep(dt){
+ for(const[a,v]of[['x','vx'],['y','vy'],['r','vr']]){cam[v]+=(-260*cam[a]-9*cam[v])*dt;cam[a]+=cam[v]*dt}
+ const tr=Math.abs(cam.x)+Math.abs(cam.y)+Math.abs(cam.r)>.08?`translate3d(${cam.x.toFixed(1)}px,${cam.y.toFixed(1)}px,0) rotate(${(cam.r*.12).toFixed(3)}deg)`:'';
+ if(tr!==camTr){stageEl.style.transform=screamEl.style.transform=camTr=tr}
+}
+
+/* ================= stage ================= */
+const layers={n1:$('#L-n1'),n2:$('#L-n2'),n3:$('#L-n3')};
+function prepare(id){const l=layers[id];if(l&&!l.style.backgroundImage)l.style.backgroundImage=`url(${l.dataset.bg})`}
+prepare('n1');
+let cur='pro',leanImp=0;
+const flock=$('#flock');
+const to3=(px,py)=>[(px/W-.5)*9,(.5-py/H)*3,-1.8];
+// a creature crosses the church; near ones are big and blurred; when it passes the candle the flame bends after it
+function demon(){
+ const near=Math.random()<.35,w=near?rnd(210,290):rnd(80,150),dur=near?rnd(900,1300):rnd(1600,2500);
+ const img=document.createElement('img');img.src=`i/demon${1+Math.floor(Math.random()*3)}.webp`;img.alt='';img.style.width=w+'px';img.style.filter=near?'blur(2.5px)':'blur(.4px)';flock.appendChild(img);
+ const ltr=Math.random()<.5,cy=y+rnd(-150,150),y0=cy+rnd(-.35,.35)*H,y1=cy+rnd(-.35,.35)*H,x0=ltr?-w-40:W+40,x1=ltr?W+40:-w-40,fl=ltr?1:-1;
+ img.animate([{transform:`translate(${x0}px,${y0-w/2}px) scaleX(${fl}) rotate(${rnd(-15,15)}deg)`},{transform:`translate(${(x0+x1)/2}px,${cy-w/2+rnd(-60,60)}px) scaleX(${fl}) rotate(${rnd(-25,25)}deg)`},{transform:`translate(${x1}px,${y1-w/2}px) scaleX(${fl}) rotate(${rnd(-15,15)}deg)`}],
+  {duration:RM?dur*1.6:dur,easing:'cubic-bezier(.3,.1,.7,.9)'}).onfinish=()=>img.remove();
+ A.wings(to3(x0,y0),to3(x1,y1),dur/1000,near?.55:.28);
+ const f=clamp((x-x0)/(x1-x0),.1,.9);
+ setTimeout(()=>{leanImp+=(ltr?1:-1)*(near?1.6:.8);gutter(near?.5:.28,600)},f*dur);
+}
+
+/* ================= narration ================= */
+const sub=$('#sub');
+async function say(t){
+ if(sub.dataset.t===t)return;sub.dataset.t=t;
+ sub.classList.add('out');await sleep(550);if(sub.dataset.t!==t)return;
+ sub.classList.remove('in','out');sub.textContent='';
+ if(!t)return;
+ t.split(' ').forEach((w,i)=>{if(i)sub.appendChild(document.createTextNode(' '));const s=document.createElement('span');s.textContent=w;s.style.transitionDelay=(i*55)+'ms';sub.appendChild(s)});
+ void sub.offsetWidth;sub.classList.add('in');
+}
+const nightEl=$('#night');
+async function nightCard(t,ms=2800){nightEl.firstElementChild.textContent=t;nightEl.classList.add('on');await sleep(ms);nightEl.classList.remove('on');await sleep(900)}
+
+const BEATS=[
+ {t:'Церковь деревянная, почерневшая, убранная зеленым мохом, с тремя конусообразными куполами, уныло стояла почти на краю села.'},
+ {t:'Философ остался один.',ev:'alone'},
+ {night:'n1',title:'Ночь первая'},
+ {t:'Посредине стоял черный гроб. Свечи теплились пред темными образами.'},
+ {t:'Отдаленные углы притвора были закутаны мраком.'},
+ {t:'Но тишина была мертвая. Гроб стоял неподвижно.'},
+ {t:'Чуть только слышался легкий треск какой-нибудь отдаленной свечки или слабый, слегка хлопнувший звук восковой капли, падавшей на пол.',ev:'drop'},
+ {t:'«Ну, если подымется?..»'},
+ {t:'Она приподняла голову…',ev:'rise'},
+ {t:'Она встала… идет по церкви с закрытыми глазами, беспрестанно расправляя руки, как бы желая поймать кого-нибудь.',ev:'walk'},
+ {t:'Она идет прямо к нему. В страхе очертил он около себя круг.',ev:'circle'},
+ {t:'Она стала почти на самой черте; но видно было, что не имела сил переступить ее…'},
+ {t:'Наконец гроб вдруг сорвался с своего места и со свистом начал летать по всей церкви…',ev:'coffin'},
+ {t:'Но в то время послышался отдаленный крик петуха.',ev:'rooster'},
+ {night:'n2',title:'Ночь вторая'},
+ {t:'Хому опять таким же самым образом отвели в церковь; опять оставили его одного и заперли за ним дверь.',ev:'locked'},
+ {t:'Как только он остался один, робость начала внедряться снова в его грудь.'},
+ {t:'Труп уже стоял перед ним на самой черте и вперил на него мертвые, позеленевшие глаза.',ev:'close'},
+ {t:'…труп не там ловил его, где стоял он, и, как видно, не мог видеть его.'},
+ {t:'Ветер пошел по церкви от слов, и послышался шум, как бы от множества летящих крыл.',ev:'wings'},
+ {t:'Он слышал, как бились крыльями в стекла церковных окон и в железные рамы, как царапали с визгом когтями по железу…',ev:'windows'},
+ {t:'…и как несметная сила громила в двери и хотела вломиться.',ev:'bang'},
+ {t:'Наконец вдруг что-то засвистало вдали: это был отдаленный крик петуха.',ev:'rooster'},
+ {night:'n3',title:'Ночь третья'},
+ {t:'Ночь была адская. Волки выли вдали целою стаей.',ev:'wolves'},
+ {t:'Тишина была страшная; свечи трепетали и обливали светом всю церковь.'},
+ {t:'Вдруг… среди тишины… с треском лопнула железная крышка гроба и поднялся мертвец.',ev:'crack'},
+ {t:'Двери сорвались с петлей, и несметная сила чудовищ влетела в божью церковь.',ev:'swarm'},
+ {t:'Все летало и носилось, ища повсюду философа.',ev:'search'},
+ {t:'— Приведите Вия! ступайте за Вием! — раздались слова мертвеца.'},
+ {t:'И вдруг настала тишина в церкви; послышалось вдали волчье завыванье, и скоро раздались тяжелые шаги…',ev:'heavy'},
+ {t:'Длинные веки опущены были до самой земли.'},
+ {t:'— Подымите мне веки: не вижу! — сказал подземным голосом Вий…',ev:'lids'},
+ {t:'«Не гляди!» — шепнул какой-то внутренний голос философу.',ev:'finale'}
+];
+let bi=-1,gateAt=0,busy=0,pending=false,lastInput=0;
+const readMs=t=>clamp(1500+t.length*40,1900,6500);
+async function run(ev){busy++;try{await EV[ev]()}finally{busy--}}
+async function showBeat(i){
+ bi=i;const b=BEATS[i];if(!b)return;
+ if(b.night){busy++;try{await nightChange(b.night,b.title)}finally{busy--}showBeat(i+1);return}
+ say(b.t);gateAt=performance.now()+readMs(b.t)+600;lastInput=performance.now();
+ if(b.ev)run(b.ev);
+}
+function advance(){
+ if(state!=='lit'||finale)return;
+ lastInput=performance.now();
+ if(busy||performance.now()<gateAt){pending=true;return}
+ pending=false;showBeat(bi+1);
+}
+let wheelAcc=0;
+addEventListener('wheel',e=>{if(e.deltaY>0){wheelAcc+=e.deltaY;if(wheelAcc>60){wheelAcc=0;advance()}}},{passive:true});
+addEventListener('keydown',e=>{if(['ArrowDown','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();advance()}});
+addEventListener('click',e=>{if(state==='lit'&&!e.target.closest('#end'))advance()});
+
+/* ================= the candle's life ================= */
+async function blowOut(dir=1){
+ A.gust(.8,2400);leanImp+=dir*2.4;
+ setTimeout(()=>A.puff(),380);
+ await tween(650,k=>{flameK=1-k*.6;lightK=1-k*.5},t=>t*t);
+ await tween(320,k=>{flameK=.4-.4*k;lightK=.5-.5*k});
+ smoke=1;
+}
+async function relight(){
+ A.strike(false);spark=1;lightK=.1;await sleep(80);lightK=0;await sleep(520);
+ A.strike(true);spark=1;
+ await tween(240,k=>{lightK=.42*(1-k*.4)},oc);
+ await Promise.all([tween(1700,k=>{flameK=k},ss),tween(2100,k=>{lightK=.25+.75*k},oc)]);
+}
+
+/* ================= nights ================= */
+let wolvesBed=null;
+async function nightChange(id,title){
+ if(cur!=='pro'){
+  await blowOut(Math.random()<.5?1:-1);
+  layers[cur].classList.remove('on');
+  if(wolvesBed){A.stop(wolvesBed,2);wolvesBed=null}
+  await sleep(1900);
+ }
+ prepare(id);const nxt={n1:'n2',n2:'n3'}[id];if(nxt)prepare(nxt);
+ say('');
+ await nightCard(title);
+ cur=id;A.windTo({n1:.08,n2:.16,n3:.12}[id]);A.droneTo({n1:.035,n2:.06,n3:.09}[id]);
+ if(id==='n1'){const hr=new Date().getHours();$('#egg1').style.display=(hr>=0&&hr<4)?'block':'none'}
+ if(flameK<.5)await relight();
+ layers[id].classList.add('on');
+ await sleep(1400);
+}
+
+/* ================= events ================= */
+const around=(r,from,turns,dur,yy=0,steps=8)=>{const m=[];for(let i=1;i<=steps;i++){const a=from+turns*6.2832*i/steps;m.push([Math.sin(a)*r,yy,-Math.cos(a)*r,dur*i/steps])}return m};
+let moveAcc=0;
+const EV={
+ alone:async()=>{await sleep(1200);A.play('door',{vol:.45,rate:.9,pos:[0,0,5],wet:.7,lp:2000});await sleep(900);A.play('creak',{vol:.25,rate:.7,pos:[-4,1,-3],wet:.7})},
+ drop:async()=>{for(let i=0;i<3;i++){await sleep(rnd(700,1300));A.noise(.03,{type:'highpass',f:rnd(2500,4000),vol:.12,att:.002,pos:[rnd(-3,3),-1,rnd(-4,-1)],wet:.6})}},
+ rise:async()=>{await sleep(500);A.play('creak',{vol:.85,rate:.75,pos:[0,-.6,-2.6],wet:.55});A.droneTo(.06,2);gutter(.35,900);await sleep(2000)},
+ walk:async()=>{A.play('steps',{vol:.75,offset:2,dur:9,fadeIn:1,lp:2600,pos:[-4,-.5,-3],move:[[-2,-.5,-2.2,4],[.5,-.5,-1.8,8.5]],wet:.5});await sleep(4500)},
+ circle:async()=>{
+  // she searches for him; only a still hand keeps the circle
+  const st=A.play('steps',{vol:.8,offset:5,dur:11,lp:2700,pos:[0,-.5,-2.2],move:around(2.1,0,1,10),wet:.45});
+  const br=A.play('breath',{vol:0,offset:1,dur:9,pos:[1.4,0,-1.2],move:[[-1.4,0,-1.2,8]],wet:.25});if(br)A.set(br.g.gain,.55,2);
+  moveAcc=0;await sleep(900);const t0=performance.now();let found=false;
+  while(performance.now()-t0<8500){await sleep(100);if(moveAcc>560){found=true;break}}
+  if(found){A.stop(st,.05);A.stop(br,.05);A.play('slam',{vol:.9,rate:.6,pos:[.3,0,-.6],wet:.6,lp:1600});A.play('creak',{vol:.6,rate:1.3,pos:[.3,0,-.5]});
+   gutter(.92,1500);hit(1.6);await sleep(1800)}
+  else{if(st)A.set(st.g.gain,0,1.5);if(br)A.set(br.g.gain,0,1.5);await sleep(1500)}
+  A.droneTo(.035,4);
+ },
+ coffin:async()=>{for(let i=0;i<3;i++){const s=i%2?1:-1;A.noise(1.3,{f:280,fTo:1300,q:.7,vol:.55,att:.55,pos:[s*5,2,-2],move:[[-s*5,2,-3,1.3]],wet:.5});
+   setTimeout(()=>{leanImp+=-s*1.4;gutter(.45,700)},650);await sleep(1500)}
+  A.play('slam',{vol:1,rate:.55,lp:900,pos:[0,-.5,-2],wet:.75});A.play('knock1',{rate:.5,vol:.6,lp:600,pos:[0,-.5,-2]});hit(1.8);await sleep(900)},
+ rooster:async()=>{A.play('rooster',{vol:.55,lp:2600,pos:[-7,1,-9],wet:.25});A.windTo(.04);A.droneTo(.015,3);await sleep(2600)},
+ locked:async()=>{await sleep(600);A.play('slam',{vol:.6,rate:.9,pos:[0,0,5],wet:.7,lp:1800});hit(.4);await sleep(500);A.play('door',{vol:.5,rate:.8,pos:[.4,0,5],wet:.6,lp:1600});await sleep(1200)},
+ close:async()=>{const br=A.play('breath',{vol:0,offset:3,dur:5,pos:[.2,0,-.7],wet:.2});if(br)A.set(br.g.gain,.7,.6);gutter(.4,900);await sleep(2600)},
+ wings:async()=>{A.windTo(.3);A.droneTo(.08,2);gutter(.6,1300);for(let i=0;i<5;i++){demon();await sleep(rnd(550,1000))}A.windTo(.16);await sleep(600)},
+ windows:async()=>{A.play('knock3',{vol:.7,pos:[-5,1.5,-1],lp:3200,wet:.55});await sleep(1200);
+  A.play('scratch',{vol:.5,pos:[5,1.5,-1.5],move:[[5,1.5,1.5,4]],lp:5000,wet:.6});demon();await sleep(1500);
+  A.play('knock3',{vol:.6,pos:[5,1.5,-1.5],lp:3200,wet:.55,offset:1.8});await sleep(1400)},
+ bang:async()=>{for(let i=0;i<5;i++){
+   A.play('slam',{vol:1,rate:rnd(.5,.66),lp:1300,pos:[rnd(-.6,.6),0,6],wet:.75});
+   A.play('knock1',{vol:.45,rate:rnd(.45,.55),lp:700,pos:[0,.5,6],wet:.6,when:.04});
+   hit(rnd(.9,1.3));if(i===2)gutter(.7,1000);await sleep(rnd(620,980))}
+  await sleep(500)},
+ wolves:async()=>{wolvesBed=A.play('wolves',{vol:.4,lp:1300,fadeIn:2.5,pos:[-9,0,-11],wet:.35});await sleep(1500)},
+ crack:async()=>{A.play('creak',{vol:1,rate:1.15,pos:[0,-.4,-2.4],wet:.55});A.play('slam',{vol:.85,rate:.75,pos:[0,-.4,-2.4],wet:.7});flash(2);hit(2);gutter(.8,1400);A.droneTo(.11,1);await sleep(1600)},
+ swarm:async()=>{A.windTo(.42);A.play('slam',{vol:1,rate:.7,pos:[0,0,6],wet:.8});hit(1.4);
+  A.play('crow',{vol:.3,rate:.5,lp:1400,pos:[-6,3,-4],wet:.7,when:.6});A.play('crow',{vol:.25,rate:.45,lp:1200,pos:[6,3,-5],wet:.7,when:1.6});
+  for(let i=0;i<9;i++){demon();await sleep(rnd(250,550))}A.windTo(.14);await sleep(500)},
+ // the candle is blown out; in the dark something circles very close; then the match again
+ search:async()=>{await sleep(900);await blowOut(-1);
+  A.play('steps',{vol:.9,offset:3,dur:5,lp:2400,pos:[2,-.5,0],move:around(1.3,1.6,.8,4.6),wet:.35});
+  await sleep(1500);A.play('breath',{vol:.8,offset:5,dur:2.4,pos:[-.6,0,.4],wet:.15});
+  A.wings([4,1,-1],[-4,1,-1],1.2,.5);
+  await sleep(2600);await relight()},
+ heavy:async()=>{A.windTo(0);A.set(A.room.g.gain,.015,1);A.droneTo(.03,2);if(wolvesBed)A.set(wolvesBed.g.gain,0,1);await sleep(1600);
+  A.play('wolves',{vol:.3,lp:900,pos:[8,0,-12],dur:5,fadeIn:1,offset:6,wet:.4});await sleep(1400);
+  for(let i=0;i<6;i++){const z=-12+i*1.8;A.play('knock1',{rate:.4,vol:.9,lp:420,pos:[0,-1,z],wet:.6,dur:.55});hit(.25+i*.12);gutter(.12+i*.03,500);await sleep(950)}},
+ lids:async()=>{A.play('slam',{vol:.7,rate:.42,lp:300,pos:[0,-1,-2],wet:.85});A.droneTo(.14,4);gutter(.5,1300);await sleep(1600)},
+ finale:async()=>{const br=A.play('breath',{vol:0,loop:true,pos:[0,0,-2],wet:.3});finale={t0:performance.now(),p:0,near:0,br}}
+};
+async function flash(n=1){if(RM)return;for(let i=0;i<n;i++){veil=.3;await sleep(55);veil=null;await sleep(130)}}
+
+/* ================= finale ================= */
+let finale=null;const viy=$('#viyImg');let viyAt=[0,0],viyT=0;
+function viyPos(now){if(now-viyT>150){const r=viy.getBoundingClientRect();viyAt=[r.left+r.width/2,r.top+r.height*.42];viyT=now}return viyAt}
+async function endA(){
+ const br=finale&&finale.br;finale=null;state='over';
+ // he looked: the light is gone, the church holds its breath
+ A.stop(br,.02);A.hush();if(wolvesBed)A.stop(wolvesBed,.02);
+ lightK=0;flameK=0;smoke=0;say('');
+ await sleep(RM?300:750);
+ const img=screamEl.querySelector('img');
+ screamEl.style.opacity=1;A.sting();hit(3.2);
+ if(!RM){
+  img.animate([{transform:'scale(1.02)'},{transform:'scale(1.32)'}],{duration:1500,easing:'cubic-bezier(.15,.8,.3,1)',fill:'forwards'});
+  await sleep(520);screamEl.style.opacity=0;await sleep(45);screamEl.style.opacity=1;hit(1.5);
+  await sleep(380);screamEl.style.opacity=0;await sleep(60);screamEl.style.opacity=1;
+  await sleep(450);
+ }else await sleep(1400);
+ screamEl.style.opacity=0;A.windTo(0);
+ layers.n3.classList.remove('on');
+ await sleep(1800);say('— Вот он! — закричал Вий и уставил на него железный палец.');
+ await sleep(4200);say('Бездыханный грянулся он на землю, и тут же вылетел дух из него от страха.');
+ await sleep(5200);say('Раздался петуший крик.');A.play('rooster',{vol:.6,lp:3000,pos:[-6,1,-9],wet:.3});
+ await sleep(3800);say('');showEnd('a');
+}
+async function endB(){
+ const br=finale&&finale.br;finale=null;state='over';A.stop(br,2);A.droneTo(0,3);
+ A.play('rooster',{vol:.75,lp:3400,pos:[-5,1,-8],wet:.3});A.windTo(.04);
+ say('Раздался петуший крик.');viy.animate([{opacity:1},{opacity:0}],{duration:2600,fill:'forwards'});
+ await sleep(1500);
+ layers.n3.classList.add('dawn');
+ await Promise.all([tween(5200,k=>{veil=1-.62*k}),tween(5200,k=>{flameK=1-k;lightK=1-k*.6}),(async()=>{await sleep(2600);smoke=1})()]);
+ await sleep(2400);say('');showEnd('b');
+}
+function showEnd(kind){
+ B.classList.remove('lit');
+ $('#endKick').textContent=kind==='a'?'Конец':'Тайный конец';
+ $('#endTitle').textContent=kind==='a'?'Хома глянул.':'Вы не глянули.';
+ $('#endLead').textContent=kind==='a'?'Не вытерпел и глянул. А можно было не смотреть.':'Философ не вытерпел. Вы — выдержали до первых петухов.';
+ $('#end').classList.add('on');
+}
+$('#credBtn').addEventListener('click',e=>{const c=$('#credits');c.classList.toggle('on');e.currentTarget.setAttribute('aria-expanded',c.classList.contains('on'))});
+$('#again').addEventListener('click',async()=>{
+ $('#end').classList.remove('on');say('');veil=null;smoke=0;
+ viy.getAnimations().forEach(a=>a.cancel());viy.style.opacity=0;
+ screamEl.querySelector('img').getAnimations().forEach(a=>a.cancel());
+ Object.values(layers).forEach(l=>l.classList.remove('on','dawn'));
+ cur='pro';bi=-1;pending=false;busy=0;wolvesBed=null;A.set(A.room.g.gain,.04,2);
+ await sleep(1200);await ignite();
+});
+
+/* ================= start ================= */
+let tx=0,ty=0,x=0,y=0,vx=0,leanS=0,moved=false;
+addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY;moved=true},{passive:true});
+function start(){resize();x=tx=W/2;y=ty=H*.58;requestAnimationFrame(frame);ignite()}
+async function ignite(){
+ state='igniting';lightK=0;flameK=0;moved=false;
+ await sleep(700);await relight();
+ state='lit';B.classList.add('lit');
+ A.windTo(.05);A.droneTo(.02,4);
+ await sleep(900);
+ if(JUMP&&bi<0){let n=0;for(let i=0;i<JUMP;i++)if(BEATS[i].night)n=i;const id=BEATS[n].night;prepare(id);cur=id;layers[id].classList.add('on');A.droneTo(.09,1);showBeat(JUMP);return}
+ showBeat(0);
+}
+
+/* ================= frame ================= */
+let last=performance.now(),T=0,nextGut=last+rnd(9000,16000),nextAmb=last+rnd(9000,16000);
+function frame(now){
+ requestAnimationFrame(frame);
+ const dt=Math.min(.05,(now-last)/1000);last=now;T+=dt;
+ const lit=state==='lit';
+ let gx=tx,gy=ty,follow=.16;
+ if(state==='igniting'||!moved){gx=W/2;gy=H*.58}
+ if(finale){
+  // a slow, even pull toward him; the hand gets heavier and trembles
+  const[vx0,vy0]=viyPos(now),k=clamp((now-finale.t0)/15000);
+  finale.p+=((.18+.5*ss(k))-finale.p)*Math.min(1,dt*1.2);
+  gx=tx+(vx0-tx)*finale.p+Math.sin(T*9.1)*2*k;gy=ty+(vy0-ty)*finale.p+Math.sin(T*7.3)*2*k;follow=.07;
+ }
+ const ox=x,kk=1-Math.pow(1-follow,dt*60),dx=(gx-x)*kk,dy=(gy-y)*kk;x+=dx;y+=dy;moveAcc+=Math.abs(dx)+Math.abs(dy);
+ vx+=((x-ox)/Math.max(dt,.001)-vx)*.1;leanImp*=Math.exp(-dt*2.2);leanS+=(clamp(-vx*.0015,-1.4,1.4)+leanImp-leanS)*.1;
+
+ if(lit&&!busy&&!finale&&now>nextGut){gutter(rnd(.3,.6),rnd(700,1400));nextGut=now+rnd(cur==='n3'?8000:11000,cur==='n3'?15000:22000)}
+ if(lit&&now>nextAmb&&A.ok){
+  const r=Math.random(),side=rnd(-7,7);
+  if(r<.4)A.play('creak',{vol:rnd(.12,.25),rate:rnd(.5,.85),pos:[side,rnd(0,3),rnd(-8,4)],wet:.75});
+  else if(cur==='pro'||cur==='n1')A.play('crow',{vol:.16,lp:2400,pos:[side,3,-10],wet:.3});
+  else if(cur==='n2')r<.7?A.play('knock1',{vol:.2,lp:1800,pos:[side,1,rnd(-6,6)],wet:.7}):A.play('scratch',{vol:.18,lp:3000,offset:rnd(0,2),dur:2,pos:[side,1.5,-4],wet:.7});
+  else A.play('wolves',{vol:.14,lp:900,pos:[side,0,-12],dur:6,fadeIn:1,offset:rnd(0,20),wet:.35});
+  nextAmb=now+rnd(12000,24000)}
+ if(lit&&flameK>.5&&Math.random()<dt*.5)A.sputter();
+ if(smoke>0)smoke=Math.max(0,smoke-dt*.28);
+ if(spark>0)spark=Math.max(0,spark-dt*3.5);
+
+ let g=1,gs=0;if(gutT>0){gutT-=dt;gs=gut*Math.sin(Math.PI*clamp(1-gutT/gutDur));g=1-gs}
+ const fl=RM?1:1+.03*(Math.sin(T*6.1)*.6+Math.sin(T*11.3+1)*.4);
+ camStep(dt);
+ const hx=x+cam.x*.5,hy=y+cam.y*.5;
+ const R=R0*lightK*g*fl*(cur==='n3'?.9:1);
+ drawDark(hx,hy,R,hy);
+ const hh=(.45+.55*g)*(RM?1:1+.04*Math.sin(T*13.7)+.025*Math.sin(T*23.1));
+ flame.style.transform=`translate3d(${(hx-80).toFixed(1)}px,${(hy-163).toFixed(1)}px,0)`;
+ if(FL)FL.draw({t:T,lean:leanS,h:hh,k:flameK,smoke,gust:clamp(gs+Math.abs(leanImp)*.25),spark});
+
+ if(lit&&!finale&&!busy&&now>=gateAt&&bi>=0){
+  // the story waits for the reader, but not forever
+  if(pending||now-Math.max(lastInput,gateAt)>7000){pending=false;showBeat(bi+1)}
+ }
+ if(finale){
+  const[vx0,vy0]=viyPos(now);viy.style.opacity=1;
+  const d=Math.hypot(x-vx0,y-vy0),near=clamp(1-d/(W*.55));
+  if(finale.br)A.set(finale.br.g.gain,near*.9,.3);
+  if(near>.6&&Math.random()<dt*2)gutter(.25,500);
+  if(d<75){finale.near+=dt;if(finale.near>.45)endA()}else finale.near=Math.max(0,finale.near-dt*.5);
+  if(finale&&now-finale.t0>17000)endB();
+ }
+}
+viy.style.left='66%';viy.style.top='20%';
+document.addEventListener('visibilitychange',()=>{if(!A.ok)return;document.hidden?A.c.suspend():A.c.resume()});
+})();
+</script>
+</body>
+</html>
